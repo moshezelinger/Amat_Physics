@@ -70,3 +70,9 @@ export function book7Data(){
  return result;
 }
 export default function buildBook7(){return 'const Book7Content = '+JSON.stringify(book7Data()).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029')+';';}
+
+export function buildBook7Intro(){
+ const intro=fs.readFileSync(path.join(root,'source/book7-intro.html'),'utf8');
+ const photo=fs.readFileSync(path.join(root,'assets/book7-wall-run.jpeg')).toString('base64');
+ return intro.replace('/*__BOOK7_INTRO_IMAGE__*/','data:image/jpeg;base64,'+photo);
+}
