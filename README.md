@@ -39,7 +39,7 @@
 
 ## תרגול פיזיקה לכיתה ח׳: `physics-practice/`
 
-[פתיחת אתר התרגול](https://moshezelinger.github.io/Amat_Physics/physics-practice/). התרגול כולל 8 תרגילים בכל אחד מארבעת התחומים, עם בניית דרך פתרון, גרירה והקלדה של מספרים ויחידות, תרשימי כוחות ומשוב מיידי. [הוראות תחזוקה ומקורות התוכן](physics-practice/README.md) ו־[סיכום הבדיקות](physics-practice/QA.md) נמצאים בתיקיית התרגול.
+[פתיחת אתר התרגול](https://moshezelinger.github.io/Amat_Physics/physics-practice/). התרגול כולל 8 תרגילים בכל אחד מארבעת התחומים, עם בניית דרך פתרון, גרירה והקלדה של מספרים ויחידות, תרשימי כוחות ומשוב מיידי. נוספה הרחבה לכיתות ח׳ בשם [פרק 7 כוחות בחיי היום יום](https://moshezelinger.github.io/Amat_Physics/physics-practice/#book7), עם שאלות מהספר, איורים, בדיקות הבנה ופתרונות קצרים. [הוראות תחזוקה ומקורות התוכן](physics-practice/README.md) ו־[סיכום הבדיקות](physics-practice/QA.md) נמצאים בתיקיית התרגול.
 
 ## המצגת: `forces-deck/`
 
