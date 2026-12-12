@@ -1,0 +1,210 @@
+[
+  {
+    "figure": "7.14",
+    "source_filename": "IMG_B5D8D846-DDE6-4320-AC13-D5B07149A4B6.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      0,
+      349,
+      566,
+      900
+    ],
+    "file": "assets/book-ch7/fig-7-14.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.15",
+    "source_filename": "IMG_2FD46CD7-A902-48A8-9DF3-527BA260E568.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      88,
+      1000,
+      911,
+      1403
+    ],
+    "file": "assets/book-ch7/fig-7-15.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.16",
+    "source_filename": "IMG_F426C5CD-4E43-4076-BECA-FB8A4A606E0C.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      88,
+      216,
+      668,
+      751
+    ],
+    "file": "assets/book-ch7/fig-7-16.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.17",
+    "source_filename": "IMG_F426C5CD-4E43-4076-BECA-FB8A4A606E0C.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      94,
+      786,
+      952,
+      1284
+    ],
+    "file": "assets/book-ch7/fig-7-17.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.18",
+    "source_filename": "IMG_8F1086E2-14E4-4CBE-8079-D87FA146297D.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      746,
+      148,
+      1038,
+      452
+    ],
+    "file": "assets/book-ch7/fig-7-18.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.19",
+    "source_filename": "IMG_8F1086E2-14E4-4CBE-8079-D87FA146297D.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      785,
+      482,
+      1032,
+      751
+    ],
+    "file": "assets/book-ch7/fig-7-19.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.20",
+    "source_filename": "IMG_8F1086E2-14E4-4CBE-8079-D87FA146297D.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      740,
+      776,
+      1040,
+      1095
+    ],
+    "file": "assets/book-ch7/fig-7-20.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.21",
+    "source_filename": "IMG_8F1086E2-14E4-4CBE-8079-D87FA146297D.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      198,
+      1091,
+      1006,
+      1368
+    ],
+    "file": "assets/book-ch7/fig-7-21.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.22",
+    "source_filename": "IMG_9665D730-2893-4DB9-BA90-5ED1A9733F6D.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      18,
+      190,
+      329,
+      586
+    ],
+    "file": "assets/book-ch7/fig-7-22.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.23",
+    "source_filename": "IMG_9665D730-2893-4DB9-BA90-5ED1A9733F6D.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      18,
+      593,
+      329,
+      1094
+    ],
+    "file": "assets/book-ch7/fig-7-23.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.24",
+    "source_filename": "IMG_9665D730-2893-4DB9-BA90-5ED1A9733F6D.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      18,
+      1111,
+      331,
+      1333
+    ],
+    "file": "assets/book-ch7/fig-7-24.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.11",
+    "source_filename": "IMG_DD1D9821-1CCD-43A6-8E07-AD3050EABD91.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      0,
+      433,
+      480,
+      713
+    ],
+    "file": "assets/book-ch7/fig-7-11.jpg",
+    "operation": "rectangular crop only; no redraw"
+  },
+  {
+    "figure": "7.12",
+    "source_filename": "IMG_DD1D9821-1CCD-43A6-8E07-AD3050EABD91.jpeg",
+    "source_size": [
+      1080,
+      1440
+    ],
+    "crop_xyxy": [
+      0,
+      718,
+      477,
+      1016
+    ],
+    "file": "assets/book-ch7/fig-7-12.jpg",
+    "operation": "rectangular crop only; no redraw"
+  }
+]

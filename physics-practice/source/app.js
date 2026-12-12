@@ -9,7 +9,7 @@ const fresh=()=>({step:0,values:{},choices:{},done:[],marks:{},cancelled:[],axis
 let e,s,m,stage,p;let solutionFields={};
 function save(){try{localStorage.setItem(key,JSON.stringify({schema:1,current:currentId,records}));}catch{$('#saved').textContent='השמירה אינה זמינה. השאירו את הדף פתוח.';}}
 function refreshModel(){m=C.model(e,s);s.step=Math.min(s.step,m.stages.length-1);stage=m.stages[s.step];s.pairGroups||={};p=s.pairGroups[stage.source||'build']||=( {marks:{},cancelled:[],first:null} );}
-function load(id){cleanupDrag();selected=null;currentId=id;e=D.exercises.find(x=>x.id===id);s=records[id]||(records[id]=fresh());refreshModel();render();save();}
+function load(id){Book7Practice.hide();cleanupDrag();selected=null;currentId=id;e=D.exercises.find(x=>x.id===id);s=records[id]||(records[id]=fresh());refreshModel();render();save();}
 function feedback(kind,lines){const box=$('#feedback');box.replaceChildren();box.hidden=!lines.length;box.className='message '+kind;if(kind){const b=document.createElement('strong');b.textContent=kind==='ok'?'✓ נכון':'✗ לא נכון';box.append(b);}for(const text of lines){const p=document.createElement('p');p.textContent=text;box.append(p);}}
 function invalidate(index=s.step){s.done=s.done.filter(id=>m.stages.findIndex(x=>x.id===id)<index);s.finished=false;for(const source of Object.keys(s.pairGroups||{})){const sourceIndex=m.stages.findIndex(x=>x.id===source);if(index<=sourceIndex)delete s.pairGroups[source];}p.first=null;$('#diagram').innerHTML=diagram(e);$('#complete').hidden=true;$('#next').hidden=false;save();}
 function targetUnit(){return stage.target||(e.type==='conversion'?'m/s':e.du||'m');}
@@ -39,7 +39,7 @@ function exprHTML(expr,{sol=false,readonly=false,mark=false,reveal=Infinity}={})
 function formulaHTML(type){const f=(n,d)=>`<span class="fraction"><span><var>${n}</var></span><span><var>${d}</var></span></span>`;return `<span class="math">${{v:`<var>v</var> = ${f('d','t')}`,d:'<var>d</var> = <var>v</var> × <var>t</var>',t:`<var>t</var> = ${f('d','v')}`,sum:'<var>ΣF</var> = <var>F₁</var> + <var>F₂</var>'+((e.values?.length||0)>2?' + <var>F₃</var>':''),product:'<var>F₁</var> × <var>F₂</var>',pyth:'<var>|ΣF|</var> = √(<var>F₁</var>² + <var>F₂</var>²)'}[type]}</span>`;}
 function optionHTML(option){return option?.formula?formulaHTML(option.formula):option;}
 function render(){refreshModel();const topic=D.topics.find(t=>t.id===e.topic),list=D.exercises.filter(x=>x.topic===e.topic),index=list.indexOf(e);
- $('#topics').innerHTML=D.topics.map(t=>`<button data-topic="${t.id}" aria-pressed="${t.id===e.topic}">${t.name}</button>`).join('');
+ $('#topics').innerHTML=D.topics.map(t=>`<button data-topic="${t.id}" aria-pressed="${t.id===e.topic}">${t.name}</button>`).join('')+'<button data-book-chapter="7" aria-pressed="false">פרק 7 כוחות בחיי היום יום</button>';
  $('#exercise').innerHTML=list.map((x,i)=>`<option value="${x.id}" ${x.id===e.id?'selected':''}>${i+1}. ${x.title}${records[x.id]?.finished?' ✓':''}</option>`).join('');
  $('#exercise-dots').innerHTML=list.map((x,i)=>`<button data-exercise="${x.id}" aria-current="${x.id===e.id}" class="${records[x.id]?.finished?'done':''}" aria-label="תרגיל ${i+1}: ${esc(x.title)}${records[x.id]?.finished?', הושלם':''}">${i+1}${records[x.id]?.finished?' ✓':''}</button>`).join('');
  $('#total').textContent=`${D.exercises.filter(x=>records[x.id]?.finished).length} מתוך 32 הושלמו`;
@@ -85,7 +85,7 @@ function setValue(el,value){if(!el)return;const id=el.dataset.field;if(!id)retur
 function place(el,t){if(!el||!t)return;const type=m.fields[el.dataset.field]?.type;if(type!==t.type){feedback('no',[type==='u'?'כאן מציבים יחידת מידה.':'כאן מציבים מספר.']);return;}setValue(el,t.v);el.focus();}
 $('#next').onclick=next;$('#back').onclick=()=>{if(s.step){s.step--;selected=null;p.first=null;render();save();}};
 $('#choice').onclick=ev=>{const b=ev.target.closest('[data-option]');if(!b)return;const i=Number(b.dataset.option);invalidate();if(stage.kind==='axis'){s.axis=i;render();feedback('',[]);}else{s.choices[stage.id]=i;$$('#choice button').forEach(x=>{x.classList.remove('chosen','wrong');x.setAttribute('aria-pressed',String(x===b));});b.classList.add(i===stage.a?'chosen':'wrong');feedback(i===stage.a?'ok':'no',[stage.feedback[i]]);save();}};
-$('#topics').onclick=ev=>{const b=ev.target.closest('[data-topic]');if(b)load(D.exercises.find(x=>x.topic===b.dataset.topic).id);};
+$('#topics').onclick=ev=>{if(ev.target.closest('[data-book-chapter]')){cleanupDrag();Book7Practice.show();return;}const b=ev.target.closest('[data-topic]');if(b)load(D.exercises.find(x=>x.topic===b.dataset.topic).id);};
 $('#exercise-dots').onclick=ev=>{const b=ev.target.closest('[data-exercise]');if(b)load(b.dataset.exercise);};$('#exercise').onchange=ev=>load(ev.target.value);
 $('#reset').onclick=()=>{cleanupDrag();records[e.id]=fresh();load(e.id);};
 $('#next-exercise').onclick=()=>{load(D.exercises[(D.exercises.indexOf(e)+1)%D.exercises.length].id);$('#title').scrollIntoView({block:'start'});};
@@ -127,4 +127,6 @@ function renderSolution(){const x=solutionSteps[solIndex];$('#solution-note').te
 }
 $('#solution-next').onclick=()=>{if(solIndex<solutionSteps.length-1){solIndex++;renderSolution();}};$('#solution-back').onclick=()=>{if(solIndex){solIndex--;renderSolution();}};$('#solution-close').onclick=()=>$('#solution').close();
 function diagram(ex){return ForceDiagrams.render(ex,s);}
+Book7Practice.mount();
 load(currentId);
+if(Book7Practice.wantsOpen())Book7Practice.show();
