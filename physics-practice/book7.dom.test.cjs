@@ -17,6 +17,14 @@ test('Direct link opens grade 8 chapter while retaining the four original topics
  assert.equal($('#book7-heading').textContent,'פרק 7 כוחות בחיי היום יום');assert.match($('#book7-title').textContent,/שאלה 3/);
  assert.equal(w.document.querySelectorAll('#topics [data-topic]').length,4);
 });
+test('Opening contains the four supplied videos in order, external fallbacks and an embedded wall photo',()=>{
+ const ids=['-FmaF5KnJ4c','mmaC4NqWK_E','r0SEvzS74Ts','Bj0DYRwMwFg'];
+ const frames=[...w.document.querySelectorAll('.book7-opening iframe')];assert.equal(frames.length,4);
+ frames.forEach((frame,i)=>{assert.equal(frame.src,'https://www.youtube-nocookie.com/embed/'+ids[i]);assert.ok(frame.title);assert.equal(frame.loading||frame.getAttribute('loading'),'lazy');assert.doesNotMatch(frame.src,/autoplay/);});
+ const links=[...w.document.querySelectorAll('.book7-video a')];assert.equal(links.length,4);links.forEach((a,i)=>assert.ok(a.href.includes(ids[i])));
+ assert.ok(w.document.querySelector('.book7-wall-question img').src.startsWith('data:image/jpeg;base64,'));
+ const hash=w.location.hash;$('#book7-start').click();assert.equal(w.document.activeElement,$('#book7-title'));assert.equal(w.location.hash,hash);
+});
 test('All 14 questions navigate; source photos are embedded; no solution is revealed automatically',()=>{
  for(let n=1;n<=14;n++){select(n);assert.match($('#book7-title').textContent,new RegExp('שאלה '+n+':'));assert.equal($('#book7-solution').open,false);for(const img of $('#book7-question').querySelectorAll('img'))assert.ok(img.src.startsWith('data:image/jpeg;base64,'));}
  select(12);assert.match($('#book7-assumption').textContent,/הזניחו חיכוך/);assert.equal($('#book7-assumption').hidden,false);

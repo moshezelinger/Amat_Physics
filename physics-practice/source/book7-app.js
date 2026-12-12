@@ -43,6 +43,7 @@ const Book7Practice=(()=>{
  }
  function hide(){const wasActive=active;active=false;$('#book7').hidden=true;$('#paper').hidden=false;$('#standard-setup').hidden=false;if(wasActive&&location.hash.startsWith('#book7')){try{history.replaceState(null,'',location.pathname+location.search);}catch{}}}
  function mount(){
+  $('#book7-start').onclick=()=>$('#book7-title').focus();
   $('#book7-summary-body').innerHTML=data.summary;$('#book7-example-body').innerHTML=data.example+'<h4>פתרון קצר</h4>'+data.exampleSolution;
   $('#book7-exercise').onchange=ev=>load(ev.target.value);
   $('#book7-dots').onclick=ev=>{const b=ev.target.closest('[data-book7-question]');if(b)load(b.dataset.book7Question);};
