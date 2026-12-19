@@ -49,5 +49,16 @@ test('Independent physics expectations: friction is on the crate; same-body forc
   const car=arrows(xml('09'));assert.equal(car[2][1]-180,180-car[3][1]);
   const normalC=[car[5][0]-750,car[5][1]-180];assert.equal(normalC[0]*200+normalC[1]*-160,0);
  });
+ test('Question 1 drag table: 2 or 3 blanks per row, matching solution text, and completion needs a correct table',()=>{
+  const T=C.table,md=fs.readFileSync(path.join(__dirname,'content/book-ch7/book-ch7-forces.md'),'utf8');
+  for(const row of T.rows){assert.ok(row.blanks.length>=2&&row.blanks.length<=3);assert.ok(md.includes('| '+row.cells.join(' | ')+' |'));}
+  assert.equal(T.cards.length,T.blanks.length+T.distractors.length);assert.equal(new Set(T.cards.map(c=>c.id)).size,T.cards.length);
+  assert.ok(C.tableValidate().every(x=>x.missing&&!x.correct));
+  const free=[...T.cards],table={};for(const b of T.blanks){const i=free.findIndex(c=>c.text===b.answer);table[b.id]=free.splice(i,1)[0].id;}
+  assert.ok(C.tableValidate(table).every(x=>x.correct));
+  const answers=Object.fromEntries(C.questions[1].map(q=>[q.id,q.answer])),done={answers,checked:true,reviewed:true,seenSolution:true};
+  assert.equal(C.complete(1,done),false);assert.equal(C.complete(1,{...done,table}),true);
+  const kg=T.cards.find(c=>c.text==='קילוגרם (kg)').id;assert.equal(C.complete(1,{...done,table:{...table,[T.blanks.find(b=>b.col===2).id]:kg}}),false);
+ });
  console.log(`${count} chapter check groups passed`);
 })().catch(error=>{console.error(error);process.exitCode=1;});

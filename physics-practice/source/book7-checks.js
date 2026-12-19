@@ -80,8 +80,27 @@ const Book7Checks=(()=>{
    question('14c','האם ביטול כבידה וחיכוך מבטל גם מתיחות וכוח אלסטי?','לא, אלה אינטראקציות אחרות',['כן, כל הכוחות נעלמים','רק המתיחות נעלמת'],'השאלה מבטלת שני סוגי כוח בלבד.','בדקו בדיוק אילו כוחות בוטלו בהנחת השאלה.')
   ]
  };
+ /* Question 1: the solution table with 2 or 3 blank cells per row, filled by dragging cards. */
+ const table={
+  columns:['שם הכוח','סימן','יחידת מידה','כיוון','מי מפעיל'],
+  rows:[
+   {cells:['משיכת כדור הארץ, כוח הכבידה','W או F_G','ניוטון (N)','אל מרכז כדור הארץ, בקירוב מטה','כדור הארץ'],blanks:[1,3,4]},
+   {cells:['דחיפת המשטח, הכוח הנורמלי','N','ניוטון (N)','בניצב למשטח, ממנו החוצה אל הגוף','המשטח שבמגע עם הגוף'],blanks:[1,2,3]},
+   {cells:['כוח המתיחות','T','ניוטון (N)','לאורך החוט, מן הגוף לעבר החוט','חוט או חבל מתוחים'],blanks:[0,1,4]},
+   {cells:['הכוח האלסטי','F_sp','ניוטון (N)','בכיוון שמחזיר את הגוף האלסטי לצורתו או לאורכו הטבעיים','קפיץ או גוף אלסטי מעוות'],blanks:[3,4]},
+   {cells:['כוח החיכוך','f','ניוטון (N)','במקביל למשטח, נגד ההחלקה היחסית או נטייתה','המשטח שבמגע עם הגוף'],blanks:[1,2,3]},
+   {cells:['כוח אחר, למשל כוח מגנטי או דחיפת יד','F עם מקרא','ניוטון (N)','לפי האינטראקציה','המגנט, היד או הגוף המצוין במקרא'],blanks:[1,4]}
+  ],
+  distractors:['קילוגרם (kg)','תמיד בכיוון התנועה']
+ };
+ table.blanks=table.rows.flatMap((row,r)=>row.blanks.map(c=>({id:r+'-'+c,row:r,col:c,answer:row.cells[c]})));
+ // A fixed shuffle keeps card ids stable between visits; equal texts are interchangeable.
+ const texts=[...table.blanks.map(b=>b.answer),...table.distractors],score=t=>[...t].reduce((n,ch)=>(n*31+ch.charCodeAt(0))%9973,7);
+ table.cards=texts.map((text,i)=>({id:'k'+i,text})).sort((a,b)=>score(a.text+a.id)-score(b.text+b.id));
+ const cardText=id=>table.cards.find(c=>c.id===id)?.text;
+ const tableValidate=(placed={})=>table.blanks.map(b=>{const text=cardText(placed?.[b.id]);return {id:b.id,missing:!text,correct:text===b.answer};});
  const validate=(number,answers={})=>(questions[number]||[]).map(q=>({id:q.id,missing:answers[q.id]==null||answers[q.id]==='',correct:answers[q.id]!==''&&answers[q.id]!=null&&Number(answers[q.id])===q.answer}));
- const complete=(number,record={})=>!!questions[number]&&!!record.reviewed&&!!record.seenSolution&&!!record.checked&&validate(number,record.answers).every(x=>x.correct);
- return {questions,validate,complete};
+ const complete=(number,record={})=>!!questions[number]&&!!record.reviewed&&!!record.seenSolution&&!!record.checked&&validate(number,record.answers).every(x=>x.correct)&&(number!==1||tableValidate(record.table).every(x=>x.correct));
+ return {questions,validate,complete,table,tableValidate};
 })();
 if(typeof module!=='undefined')module.exports=Book7Checks;

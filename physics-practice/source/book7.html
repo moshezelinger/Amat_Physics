@@ -15,7 +15,15 @@
   <p id="book7-assumption" class="hint" hidden></p>
   <p id="book7-pending" class="hint" hidden>לשאלה הזאת נדרש צילום הסירה שבכריכה. אפשר לעיין בה, אך היא אינה נספרת בהתקדמות.</p>
   <div id="book7-practice">
-   <label for="book7-notes" class="book7-notes-label">התשובה שלי או תיאור התרשים שציירתי במחברת</label>
+   <section id="book7-fill" class="book7-fill" hidden aria-labelledby="book7-fill-title">
+    <h4 id="book7-fill-title">השלמת הטבלה בגרירה</h4>
+    <p class="muted">גררו כל כרטיס למשבצת הריקה המתאימה. אפשר גם ללחוץ על כרטיס ואז על משבצת. לחיצה על משבצת מלאה מחזירה את הכרטיס. יש שני כרטיסים מיותרים.</p>
+    <div id="book7-bank" class="book7-bank" role="group" aria-label="כרטיסים להשלמת הטבלה"></div>
+    <div class="book7-table-wrap book7-fill-wrap" tabindex="0" role="region" aria-label="טבלת הכוחות להשלמה"><table id="book7-fill-table"></table></div>
+    <div class="book7-fill-actions"><button id="book7-fill-check" class="primary">בדיקת הטבלה</button><button id="book7-fill-clear" class="quiet">ניקוי הטבלה</button></div>
+    <p id="book7-fill-result" class="book7-check-feedback" role="status" aria-live="polite" hidden></p>
+   </section>
+   <label for="book7-notes" id="book7-notes-label" class="book7-notes-label">התשובה שלי או תיאור התרשים שציירתי במחברת</label>
    <textarea id="book7-notes" rows="4" maxlength="12000" placeholder="ציינו את הגוף הנבדק, מי מפעיל כל כוח ובאיזה כיוון."></textarea>
    <section class="book7-checks" aria-labelledby="book7-checks-title"><h4 id="book7-checks-title">בדיקת הבנה</h4><p class="muted">הבחירות נבדקות כאן. את התשובה שכתבתם ואת התרשים השוו לפתרון.</p><div id="book7-checks"></div><button id="book7-check" class="primary">בדיקת התשובות</button></section>
   </div>

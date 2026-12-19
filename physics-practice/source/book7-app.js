@@ -24,9 +24,62 @@ const Book7Practice=(()=>{
   $('#book7-notes').value=r.notes;$('#book7-solution-body').innerHTML=x.solution;
   $('#book7-solution').open=false;$('#book7-review').hidden=x.pending||!r.seenSolution;$('#book7-reviewed').checked=!!r.reviewed;
   $('#book7-checks').innerHTML=(checks.questions[x.number]||[]).map(q=>`<div class="book7-check-row"><label for="book7-${q.id}">${escape(q.prompt)}</label><select id="book7-${q.id}" data-book7-check="${q.id}" aria-describedby="book7-feedback-${q.id}"><option value="">בחרו תשובה</option>${q.options.map((v,i)=>`<option value="${i}" ${String(r.answers[q.id])===String(i)?'selected':''}>${escape(v)}</option>`).join('')}</select><p id="book7-feedback-${q.id}" class="book7-check-feedback" hidden></p></div>`).join('');
+  const fill=!!checks.table&&x.number===1;$('#book7-fill').hidden=!fill;$('#book7-notes').hidden=fill;$('#book7-notes-label').hidden=fill;
+  if(fill){$('#book7-question .book7-table-wrap')?.remove();selected=null;renderFill();}
   $('#book7-back').disabled=x.number===1;$('#book7-next').disabled=x.number===14;
   status('', '');if(r.checked&&!x.pending)results(false);
  }
+ /* Question 1: drag cards from the bank into blank table cells. Click, tap and keyboard work too. */
+ const T=checks.table,cols=T?.columns||[];let selected=null,drag=null,suppress=false;
+ const fmt=t=>escape(t).replace(/\b[A-Za-z_]+\b/g,'<bdi dir="ltr">$&</bdi>');
+ const cardText=id=>T.cards.find(c=>c.id===id)?.text;
+ function placed(){const r=record();if(!r.table||typeof r.table!=='object'||Array.isArray(r.table))r.table={};for(const [b,c] of Object.entries(r.table))if(!T.blanks.some(x=>x.id===b)||!cardText(c))delete r.table[b];return r.table;}
+ const hints=['זהו את הכוח לפי הסימן שלו ולפי מי שמפעיל אותו.','לכל כוח אות משלו: W, N, T, F_sp, f או F.','כל הכוחות נמדדים באותה יחידה, וקילוגרם הוא יחידה של מסה.','הכיוון נקבע לפי מי שמפעיל: כדור הארץ, משטח, חוט או קפיץ. חיכוך אינו תמיד בכיוון התנועה.','שאלו מי נוגע בגוף, מושך אותו או מעוות.'];
+ function renderFill(){
+  const p=placed(),used=new Set(Object.values(p)),r=record(),vs=r.tableChecked?checks.tableValidate(p):[];
+  const bank=T.cards.filter(c=>!used.has(c.id));
+  $('#book7-bank').innerHTML=bank.length?bank.map(c=>`<button type="button" class="book7-chip${selected===c.id?' selected':''}" data-card="${c.id}" aria-pressed="${selected===c.id}">${fmt(c.text)}</button>`).join(''):'<span class="muted">כל הכרטיסים הנדרשים בטבלה.</span>';
+  $('#book7-fill-table').innerHTML='<thead><tr>'+cols.map(c=>`<th scope="col">${escape(c)}</th>`).join('')+'</tr></thead><tbody>'+T.rows.map((row,ri)=>'<tr>'+row.cells.map((cell,ci)=>{
+   const label=` data-label="${escape(cols[ci])}"`;
+   if(!row.blanks.includes(ci))return `<td${label}><span>${fmt(cell)}</span></td>`;
+   const id=ri+'-'+ci,card=p[id],v=vs.find(x=>x.id===id),state=v&&!v.missing?(v.correct?' ok':' bad'):'';
+   const where=`${escape(cols[ci])}, שורה ${ri+1}`;
+   return `<td class="book7-blank-cell"${label}><button type="button" class="book7-blank${card?' filled':''}${state}" data-blank="${id}"${card?` data-card="${card}"`:''} aria-label="${where}: ${card?escape(cardText(card))+'. לחצו להחזרה':'משבצת ריקה'}">${card?fmt(cardText(card)):'<span class="book7-blank-hint">גררו לכאן</span>'}</button></td>`;
+  }).join('')+'</tr>').join('')+'</tbody>';
+  fillMessage();
+ }
+ function fillMessage(){
+  const r=record(),box=$('#book7-fill-result');if(!r.tableChecked){box.hidden=true;return;}
+  const vs=checks.tableValidate(placed()),wrong=vs.filter(x=>!x.missing&&!x.correct),missing=vs.filter(x=>x.missing).length;
+  box.hidden=false;
+  if(!wrong.length&&!missing){box.className='book7-check-feedback ok';box.textContent='✓ נכון. כל המשבצות במקומן. השוו גם לפתרון הקצר.';return;}
+  box.className='book7-check-feedback';
+  if(!wrong.length){box.textContent=`השלימו את הטבלה. ${missing===1?'נותרה משבצת ריקה אחת':'נותרו '+missing+' משבצות ריקות'}.`;return;}
+  box.textContent=`✗ לא נכון. ${wrong.length===1?'משבצת אחת אינה במקומה':wrong.length+' משבצות אינן במקומן'}${missing?`, ו־${missing===1?'אחת ריקה':missing+' ריקות'}`:''}. לחצו על משבצת אדומה כדי להחזיר את הכרטיס ונסו שוב. רמז: ${hints[T.blanks.find(b=>b.id===wrong[0].id).col]}`;
+ }
+ function fillChanged(focusBlank){const r=record();r.tableChecked=false;invalidate();save();renderFill();if(focusBlank)$(`[data-blank="${focusBlank}"]`)?.focus();}
+ function put(blank,card){const p=placed();for(const [b,c] of Object.entries(p))if(c===card)delete p[b];p[blank]=card;selected=null;fillChanged(blank);}
+ function takeBack(blank){const p=placed();delete p[blank];fillChanged(blank);}
+ function fillClick(ev){
+  if(suppress)return;const chip=ev.target.closest('.book7-chip'),blank=ev.target.closest('.book7-blank');
+  if(chip){selected=selected===chip.dataset.card?null:chip.dataset.card;renderFill();$(`.book7-chip[data-card="${chip.dataset.card}"]`)?.focus();return;}
+  if(blank){if(selected)put(blank.dataset.blank,selected);else if(blank.dataset.card)takeBack(blank.dataset.blank);}
+ }
+ function endDrag(){if(!drag)return;drag.ghost?.remove();for(const el of document.querySelectorAll('.book7-blank.over'))el.classList.remove('over');try{drag.el.releasePointerCapture(drag.id);}catch{}drag=null;}
+ function dragStart(ev){const el=ev.target.closest('.book7-chip,.book7-blank[data-card]');if(!el||ev.button!==0)return;endDrag();drag={el,id:ev.pointerId,x:ev.clientX,y:ev.clientY,card:el.dataset.card,from:el.dataset.blank,ghost:null};try{el.setPointerCapture(ev.pointerId);}catch{}}
+ function dragMove(ev){
+  if(!drag||ev.pointerId!==drag.id)return;
+  if(!drag.ghost&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>8){drag.ghost=document.createElement('div');drag.ghost.className='ghost book7-ghost';drag.ghost.innerHTML=fmt(cardText(drag.card));document.body.append(drag.ghost);}
+  if(!drag.ghost)return;drag.ghost.style.left=ev.clientX+'px';drag.ghost.style.top=ev.clientY+'px';
+  const over=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.book7-blank');for(const el of document.querySelectorAll('.book7-blank.over'))if(el!==over)el.classList.remove('over');over?.classList.add('over');
+ }
+ function dragEnd(ev){
+  if(!drag||ev.pointerId!==drag.id)return;const d=drag,moved=!!d.ghost;endDrag();if(!moved)return;
+  suppress=true;setTimeout(()=>suppress=false,0);
+  const target=document.elementFromPoint(ev.clientX,ev.clientY),blank=target?.closest('.book7-blank');
+  if(blank)put(blank.dataset.blank,d.card);else if(d.from&&target?.closest('#book7-bank'))takeBack(d.from);
+ }
+ function fillCheck(){record().tableChecked=true;save();renderFill();const bad=$('.book7-blank.bad');if(bad)bad.focus();}
  function results(focus){
   const r=record(),x=exercise(),vs=checks.validate(x.number,r.answers);
   for(const result of vs){const q=checks.questions[x.number].find(q=>q.id===result.id),el=$('#book7-'+q.id),feedback=$('#book7-feedback-'+q.id);el.setAttribute('aria-invalid',String(!result.correct));feedback.hidden=false;feedback.className='book7-check-feedback '+(result.correct?'ok':'');feedback.textContent=result.correct?'✓ נכון. '+q.reason:result.missing?'בחרו תשובה כדי לבדוק.':'✗ לא נכון. '+q.hint;}
@@ -53,7 +106,13 @@ const Book7Practice=(()=>{
   $('#book7-check').onclick=()=>{record().checked=true;results(true);save();};
   $('#book7-solution').ontoggle=()=>{if(!$('#book7-solution').open||exercise().pending)return;record().seenSolution=true;$('#book7-review').hidden=false;save();};
   $('#book7-reviewed').onchange=ev=>{record().reviewed=ev.target.checked;record().finished=false;progress();save();};
-  $('#book7-finish').onclick=()=>{const r=record();r.checked=true;if(!results(true)){save();return;}if(!r.seenSolution||!r.reviewed){status('','פתחו את הפתרון, השוו לתשובה ולתרשים שלכם וסמנו את תיבת ההשוואה.');save();return;}r.finished=checks.complete(state.current,r);progress();save();status('ok','✓ השאלה הושלמה. אפשר להמשיך לשאלה הבאה.');};
+  $('#book7-fill').addEventListener('click',fillClick);$('#book7-fill').addEventListener('pointerdown',dragStart);
+  document.addEventListener('pointermove',dragMove);document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',endDrag);window.addEventListener('blur',endDrag);
+  $('#book7-fill').addEventListener('lostpointercapture',()=>{if(drag&&!drag.ghost)endDrag();});
+  $('#book7-fill').addEventListener('keydown',ev=>{if(ev.key==='Escape'&&selected){selected=null;renderFill();}});
+  $('#book7-fill-check').onclick=fillCheck;
+  $('#book7-fill-clear').onclick=()=>{record().table={};selected=null;fillChanged();};
+  $('#book7-finish').onclick=()=>{const r=record();r.checked=true;if(state.current===1&&T&&!checks.tableValidate(placed()).every(x=>x.correct)){r.tableChecked=true;renderFill();status('no','✗ השלימו ותקנו את הטבלה לפני הסימון כהושלם.');save();return;}if(!results(true)){save();return;}if(!r.seenSolution||!r.reviewed){status('','פתחו את הפתרון, השוו לתשובה ולתרשים שלכם וסמנו את תיבת ההשוואה.');save();return;}r.finished=checks.complete(state.current,r);progress();save();status('ok','✓ השאלה הושלמה. אפשר להמשיך לשאלה הבאה.');};
   $('#book7-reset').onclick=()=>{state.records[state.current]={};render();save();};
   window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#book7'))show();});
  }
