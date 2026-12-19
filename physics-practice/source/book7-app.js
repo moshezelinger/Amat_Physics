@@ -1,3 +1,19 @@
+// Teacher recommendation: class demo vs. independent work, per source question.
+const Book7Plan={
+ 1:{k:'class',t:'הדגמה בכיתה',w:'יישור קו: שמות, סימנים, מי מפעיל וכיוון. משלימים יחד את הטבלה בגרירה, וכל השאר נשען עליה.'},
+ 2:{k:'self',t:'עבודה עצמית',w:'תרגול ישיר של הטבלה. מתאים לבדיקה עצמית מיד אחרי שאלה 1.'},
+ 3:{k:'self',t:'עבודה עצמית',w:'שאלת בחירה קצרה על משיכת כדור הארץ בלי מגע. אפשר גם כשאלת פתיחה מהירה.'},
+ 4:{k:'self',t:'עבודה עצמית',w:'מזהים מתי יש מגע ומתי אין. מתרגל את מה שהודגם בשאלה 9.'},
+ 5:{k:'class',t:'הדגמה בכיתה (חלקית)',w:'מדגימים את מצבים 2, 3 ו־5: אותה משקולת עם חץ מעלה וחץ מטה, וחיכוך על הארגז. את שאר המצבים פותרים לבד.'},
+ 6:{k:'class',t:'הדגמה בכיתה',w:'מקשרים כל אינטראקציה לכוח אחד: כדור הארץ, החוט והלוח. זה הצעד שממנו בונים תרשים כוחות.'},
+ 7:{k:'self',t:'עבודה עצמית',w:'קריאת תרשים מוכן ומשמעות האותיות. בדיקה עצמית טובה אחרי שאלה 6.'},
+ 8:{k:'self',t:'עבודה עצמית',w:'שרטוט עצמאי של שלושה תרשימי כוחות פשוטים. כאן התלמידים מתרגלים את ההרגל.'},
+ 9:{k:'class',t:'הדגמה בכיתה',w:'הכוח הנורמלי בניצב למשטח, גם בשיפוע וגם מתחת למסילה. זו הטעות הנפוצה ביותר בשרטוט, ולכן מדגימים.'},
+ 11:{k:'class',t:'הדגמה בכיתה',w:'מבחינים בין שני כוחות על אותו גוף לבין זוג פעולה ותגובה. דיון קצר בכיתה מונע בלבול בהמשך.'},
+ 12:{k:'self',t:'עבודה עצמית (אתגר)',w:'תרשים כוחות במדרון עם חבל. לתלמידים שסיימו או כשיעורי בית.'},
+ 13:{k:'self',t:'עבודה עצמית',w:'תרשים אחד למצבים שונים. מחזק את ההבנה שהתרשים הוא הפשטה.'},
+ 14:{k:'self',t:'עבודה עצמית (הרחבה)',w:'שאלה פתוחה לכתיבה או לשיעורי בית.'}
+};
 'use strict';
 const Book7Practice=(()=>{
  const $=s=>document.querySelector(s),escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,13 +28,14 @@ const Book7Practice=(()=>{
  function status(kind,text){const box=$('#book7-result');box.hidden=!text;box.className='message '+(kind||'');box.textContent=text;}
  function progress(){
   $('#book7-total').textContent=`${data.exercises.filter(x=>!x.pending&&finished(x.number)).length} מתוך 13 שאלות הושלמו`;
-  $('#book7-exercise').innerHTML=data.exercises.map(x=>`<option value="${x.number}" ${x.number===state.current?'selected':''}>${x.number}. ${escape(x.title)}${x.pending?' (איור חסר)':finished(x.number)?' ✓':''}</option>`).join('');
-  $('#book7-dots').innerHTML=data.exercises.map(x=>`<button data-book7-question="${x.number}" class="${finished(x.number)?'done':''}" aria-current="${x.number===state.current}" aria-label="שאלה ${x.number}: ${escape(x.title)}${x.pending?', איור חסר':finished(x.number)?', הושלמה':''}">${x.number}${x.pending?' · איור חסר':finished(x.number)?' ✓':''}</button>`).join('');
+  $('#book7-exercise').innerHTML=data.exercises.map(x=>`<option value="${x.number}" ${x.number===state.current?'selected':''}>${x.number}. ${escape(x.title)}${Book7Plan[x.number]?' · '+(Book7Plan[x.number].k==='class'?'בכיתה':'עצמי'):''}${x.pending?' (איור חסר)':finished(x.number)?' ✓':''}</option>`).join('');
+  $('#book7-dots').innerHTML=data.exercises.map(x=>`<button data-book7-question="${x.number}" class="${finished(x.number)?'done':''} ${Book7Plan[x.number]?'plan-'+Book7Plan[x.number].k:''}" aria-current="${x.number===state.current}" aria-label="שאלה ${x.number}: ${escape(x.title)}${Book7Plan[x.number]?', המלצה: '+Book7Plan[x.number].t:''}${x.pending?', איור חסר':finished(x.number)?', הושלמה':''}">${x.number}${x.pending?' · איור חסר':finished(x.number)?' ✓':''}</button>`).join('');
   $('#book7-finished').hidden=!finished(state.current);
  }
  function render(){
   const x=exercise(),r=record();progress();
   $('#book7-title').textContent=`שאלה ${x.number}: ${x.title}`;
+  {const pl=Book7Plan[x.number],el=$('#book7-plan');el.hidden=!pl;if(pl){el.className='book7-plan plan-'+pl.k;el.innerHTML=`<strong>המלצה למורה: ${escape(pl.t)}.</strong> ${escape(pl.w)}`;}}
   $('#book7-question').innerHTML=x.question;$('#book7-assumption').hidden=!x.note;$('#book7-assumption').textContent=x.note;
   $('#book7-pending').hidden=!x.pending;$('#book7-practice').hidden=x.pending;$('#book7-reset').hidden=x.pending;
   $('#book7-solution-body').innerHTML=x.solution;
