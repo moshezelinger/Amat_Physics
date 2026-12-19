@@ -21,7 +21,7 @@ const Book7Practice=(()=>{
   $('#book7-title').textContent=`שאלה ${x.number}: ${x.title}`;
   $('#book7-question').innerHTML=x.question;$('#book7-assumption').hidden=!x.note;$('#book7-assumption').textContent=x.note;
   $('#book7-pending').hidden=!x.pending;$('#book7-practice').hidden=x.pending;$('#book7-reset').hidden=x.pending;
-  $('#book7-notes').value=r.notes;$('#book7-solution-body').innerHTML=x.solution;
+  $('#book7-solution-body').innerHTML=x.solution;
   $('#book7-solution').open=false;$('#book7-review').hidden=x.pending||!r.seenSolution;$('#book7-reviewed').checked=!!r.reviewed;
   $('#book7-checks').innerHTML=(checks.questions[x.number]||[]).map(q=>`<div class="book7-check-row"><label for="book7-${q.id}">${escape(q.prompt)}</label><select id="book7-${q.id}" data-book7-check="${q.id}" aria-describedby="book7-feedback-${q.id}"><option value="">בחרו תשובה</option>${q.options.map((v,i)=>`<option value="${i}" ${String(r.answers[q.id])===String(i)?'selected':''}>${escape(v)}</option>`).join('')}</select><p id="book7-feedback-${q.id}" class="book7-check-feedback" hidden></p></div>`).join('');
   $('#book7-back').disabled=x.number===1;$('#book7-next').disabled=x.number===14;
@@ -48,7 +48,6 @@ const Book7Practice=(()=>{
   $('#book7-exercise').onchange=ev=>load(ev.target.value);
   $('#book7-dots').onclick=ev=>{const b=ev.target.closest('[data-book7-question]');if(b)load(b.dataset.book7Question);};
   $('#book7-back').onclick=()=>load(state.current-1);$('#book7-next').onclick=()=>load(state.current+1);
-  $('#book7-notes').oninput=ev=>{record().notes=ev.target.value;invalidate();save();};
   $('#book7-checks').onchange=ev=>{const id=ev.target.dataset.book7Check;if(!id)return;const r=record();r.answers[id]=ev.target.value;invalidate();for(const el of $('#book7-checks').querySelectorAll('select'))el.removeAttribute('aria-invalid');for(const el of $('#book7-checks').querySelectorAll('.book7-check-feedback'))el.hidden=true;save();};
   $('#book7-check').onclick=()=>{record().checked=true;results(true);save();};
   $('#book7-solution').ontoggle=()=>{if(!$('#book7-solution').open||exercise().pending)return;record().seenSolution=true;$('#book7-review').hidden=false;save();};

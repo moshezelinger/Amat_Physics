@@ -38,20 +38,16 @@ test('Correct concept choice needs solution comparison before manual completion'
  $('#book7-solution').open=true;$('#book7-solution').dispatchEvent(new w.Event('toggle'));assert.equal($('#book7-review').hidden,false);
  $('#book7-reviewed').checked=true;change($('#book7-reviewed'));$('#book7-finish').click();assert.match($('#book7-total').textContent,/^1 מתוך/);
 });
-test('Editing the student response revokes self review and completion, without losing choices',()=>{
- const q=checks.questions[3][0];$('#book7-notes').value='<b>הכדור</b> נמשך מטה בכל המצבים';$('#book7-notes').dispatchEvent(new w.Event('input',{bubbles:true}));assert.match($('#book7-total').textContent,/^0 מתוך/);assert.equal($('#book7-reviewed').checked,false);assert.equal($('#book7-3a').value,String(q.answer));
- select(4);select(3);assert.match($('#book7-notes').value,/<b>/);assert.equal($('#book7-notes').querySelector('b'),null);
-});
 test('Missing cover figure has no graded interaction and cannot count as completed',()=>{
  select(10);assert.equal($('#book7-pending').hidden,false);assert.equal($('#book7-practice').hidden,true);assert.equal($('#book7-review').hidden,true);assert.equal($('#book7-checks').children.length,0);
 });
 test('Returning to standard practice restores normal controls and preserves both storage records',()=>{
  w.document.querySelector('#topics [data-topic="net"]').click();assert.equal($('#paper').hidden,false);assert.equal($('#book7').hidden,true);assert.equal($('#standard-setup').hidden,false);assert.ok(w.localStorage.getItem('physics-practice-v1'));
- w.document.querySelector('[data-book-chapter]').click();select(3);assert.match($('#book7-notes').value,/בכל המצבים/);
+ w.document.querySelector('[data-book-chapter]').click();select(3);assert.match($('#book7-title').textContent,/שאלה 3/);
 });
 test('Reload restores response and current question; resetting affects only the current chapter question',()=>{
  const saved=Object.fromEntries(Array.from({length:w.localStorage.length},(_,i)=>{const k=w.localStorage.key(i);return[k,w.localStorage.getItem(k)];}));
- const copy=boot('#book7',saved),doc=copy.window.document;assert.match(doc.querySelector('#book7-title').textContent,/שאלה 3/);assert.match(doc.querySelector('#book7-notes').value,/בכל המצבים/);doc.querySelector('#book7-reset').click();assert.equal(doc.querySelector('#book7-notes').value,'');assert.equal(copy.window.localStorage.getItem('physics-practice-v1'),saved['physics-practice-v1']);copy.window.close();
+ const copy=boot('#book7',saved),doc=copy.window.document;assert.match(doc.querySelector('#book7-title').textContent,/שאלה 3/);doc.querySelector('#book7-reset').click();assert.equal(copy.window.localStorage.getItem('physics-practice-v1'),saved['physics-practice-v1']);copy.window.close();
 });
 test('Both themes toggle and every displayed form control has an associated label',()=>{
  const before=w.document.documentElement.dataset.theme;$('#theme').click();assert.notEqual(w.document.documentElement.dataset.theme,before);
