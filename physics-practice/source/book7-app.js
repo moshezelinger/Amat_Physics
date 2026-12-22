@@ -61,7 +61,7 @@ const Book7Practice=(()=>{
    if(!row.blanks.includes(ci))return `<td${label}><span>${fmt(cell)}</span></td>`;
    const id=ri+'-'+ci,card=p[id],v=vs.find(x=>x.id===id),state=v&&!v.missing?(v.correct?' ok':' bad'):'';
    const where=`${escape(cols[ci])}, שורה ${ri+1}`;
-   return `<td class="book7-blank-cell"${label}><button type="button" class="book7-blank${card?' filled':''}${state}" data-blank="${id}"${card?` data-card="${card}"`:''} aria-label="${where}: ${card?escape(cardText(card))+'. לחצו להחזרה':'משבצת ריקה'}">${card?fmt(cardText(card)):'<span class="book7-blank-hint">גררו לכאן</span>'}</button></td>`;
+   return `<td class="book7-blank-cell"${label}><button type="button" class="book7-blank${card?' filled':''}${state}" data-blank="${id}"${card?` data-card="${card}"`:''} aria-label="${where}: ${card?escape(cardText(card))+'. לחצו להחזרה':'משבצת ריקה'}">${card?fmt(cardText(card)):''}</button></td>`;
   }).join('')+'</tr>').join('')+'</tbody>';
   fillMessage();
  }
