@@ -7,26 +7,28 @@
 .book7-opening{margin-block:22px 30px;padding-block:18px 24px;border-block:1px solid var(--line)}.book7-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-block:20px}.book7-video{margin:0;min-width:0}.book7-video figcaption{font-weight:500;margin-bottom:8px}.book7-video iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:5px;background:var(--raised)}.book7-video a{display:inline-block;padding-block:9px;min-height:44px}.book7-short iframe{aspect-ratio:9/16;max-width:230px;margin-inline:auto}.book7-wall-question{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;margin-top:16px}.book7-wall-question>img{width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:5px}.book7-wall-question ol{padding-inline-start:24px}.book7-start{display:inline-block;margin-top:18px;padding-block:8px;min-height:44px}#book7-card{scroll-margin-top:20px}@media(max-width:640px){.book7-video-grid,.book7-wall-question{grid-template-columns:minmax(0,1fr)}.book7-video-grid{gap:20px}.book7-wall-question>img{max-height:400px}.book7-short iframe{max-width:220px}}
 
 /* Question 1 drag table. Selection is blue; correct and wrong change only the cell colour. */
-.book7-fill{margin-top:22px}.book7-fill h4{font:500 21px var(--fd);margin:0}.book7-fill>p.muted{font-size:16px;margin:8px 0 14px}
+.book7-fill{margin-top:22px}.book7-fill h4{font:500 21px var(--fd);margin:0}.book7-fill>p.muted{font-size:16px;margin:8px 0 14px;color:var(--ink)}
+.book7-bank .muted{color:var(--ink)}
 .book7-bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;min-height:64px;border:1px solid var(--line);border-radius:6px;background:var(--raised)}
 #book7 .book7-chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font:400 16px var(--fb);line-height:1.35;text-align:right;max-width:260px;min-height:44px;padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink)}
-#book7 .book7-chip{background:var(--navy);border-color:var(--navy);color:var(--on-navy);font-weight:500}
+:root{--chip-bg:color-mix(in srgb,var(--blue) 35%,var(--card))}
+#book7 .book7-chip{background:var(--chip-bg);border-color:var(--navy);color:var(--ink);font-weight:500}
 #book7 .book7-chip:hover{border-color:var(--ink)}
-#book7 .book7-chip.selected{background:var(--card);border-color:var(--navy);color:var(--cyan-ink)}
+#book7 .book7-chip.selected{background:var(--card);border-color:var(--navy);color:var(--ink);outline:2px solid var(--navy);outline-offset:2px}
 .book7-chip *,.book7-blank *{pointer-events:none}
 .book7-fill-wrap table{table-layout:fixed;min-width:640px}.book7-fill-wrap th:nth-child(2),.book7-fill-wrap th:nth-child(3){width:13%}.book7-fill-wrap th:nth-child(4){width:27%}
 /* Three states: given cells grey, empty slots light blue, cards solid blue. */
-.book7-fill-wrap td:not(.book7-blank-cell){background:var(--bg);color:var(--muted)}
+.book7-fill-wrap td:not(.book7-blank-cell){background:var(--bg);color:var(--ink)}
 .book7-fill-wrap td.book7-blank-cell{padding:4px}
 #book7 .book7-blank{display:block;width:100%;min-height:52px;text-align:right;font:400 16px var(--fb);line-height:1.35;padding:6px 8px;border:1px solid var(--navy);border-radius:5px;background:var(--cyan-soft);color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
-#book7 .book7-blank.filled{cursor:grab;background:var(--navy);border-color:var(--navy);color:var(--on-navy);font-weight:500}
+#book7 .book7-blank.filled{cursor:grab;background:var(--chip-bg);border-color:var(--navy);color:var(--ink);font-weight:500}
 #book7 .book7-blank.over{outline:2px solid var(--navy);outline-offset:2px}
-#book7 .book7-blank.ok{font-weight:400;background:var(--ok-bg);border-color:var(--ok);color:var(--ok-ink)}
-#book7 .book7-blank.bad{font-weight:400;background:var(--bad-bg);border-color:var(--bad);color:var(--bad-ink)}
+#book7 .book7-blank.ok{font-weight:400;background:var(--ok-bg);border-color:var(--ok);color:var(--ink)}
+#book7 .book7-blank.bad{font-weight:400;background:var(--bad-bg);border-color:var(--bad);color:var(--ink)}
 .book7-fill-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .book7-fill .book7-check-feedback{margin-top:10px}
-.ghost.book7-ghost{font:500 16px var(--fb);direction:rtl;max-width:260px;border-radius:6px;background:var(--navy);color:var(--on-navy)}
+.ghost.book7-ghost{font:500 16px var(--fb);direction:rtl;max-width:260px;border-radius:6px;background:var(--chip-bg);color:var(--ink)}
 #book7 .book7-chip:focus-visible,#book7 .book7-blank:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-@media(max-width:640px){#book7 .book7-chip{font-size:15px;max-width:100%;padding:5px 10px}.book7-bank{gap:6px;padding:10px}.book7-fill-wrap{overflow:visible}.book7-fill-wrap table,.book7-fill-wrap tbody,.book7-fill-wrap tr,.book7-fill-wrap td{display:block;min-width:0;width:auto}.book7-fill-wrap thead{display:none}.book7-fill-wrap tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:4px 0}.book7-fill-wrap td,.book7-fill-wrap td.book7-blank-cell{border:0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center;padding:5px 10px}.book7-fill-wrap td::before{content:attr(data-label);font:500 14px var(--fd);color:var(--muted)}#book7 .book7-blank{min-height:44px}}
+@media(max-width:640px){#book7 .book7-chip{font-size:15px;max-width:100%;padding:5px 10px}.book7-bank{gap:6px;padding:10px}.book7-fill-wrap{overflow:visible}.book7-fill-wrap table,.book7-fill-wrap tbody,.book7-fill-wrap tr,.book7-fill-wrap td{display:block;min-width:0;width:auto}.book7-fill-wrap thead{display:none}.book7-fill-wrap tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:4px 0}.book7-fill-wrap td,.book7-fill-wrap td.book7-blank-cell{border:0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center;padding:5px 10px}.book7-fill-wrap td::before{content:attr(data-label);font:500 14px var(--fd);color:var(--ink)}#book7 .book7-blank{min-height:44px}}
 
 .book7-plan{margin:6px 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;font-size:16px;background:var(--raised)}.book7-plan.plan-class{border-color:var(--navy);background:var(--cyan-soft)}#book7-dots .plan-class{border-color:var(--navy);border-width:1px}#book7-dots .plan-class::after{content:' · בכיתה';font-family:var(--fb);font-size:13px;color:var(--navy)}
