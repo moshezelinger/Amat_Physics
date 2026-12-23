@@ -15,6 +15,7 @@
 - [דרך ויחידה: תרגול פיזיקה לכיתה ח׳](https://moshezelinger.github.io/Amat_Physics/physics-practice/)
 - [מצגת מיפוי השמיים](https://moshezelinger.github.io/Amat_Physics/sky-deck/)
 - [לומדת מיפוי השמיים](https://moshezelinger.github.io/Amat_Physics/sky-lab/)
+- [משחק חישוב זמן ומהירות](https://moshezelinger.github.io/Amat_Physics/quiz_lab_velosity/dist/)
 
 האתר הפעיל מתפרסם מענף `main`. בוחרים Settings, אחר כך Pages, מקור Deploy from a branch, הענף `main` ותיקיית `/(root)`, ולוחצים Save. המקור, נגן המצגת והלומדה נמצאים במאגר הזה.
 
@@ -38,12 +39,29 @@
 | `physics-practice/` | דרך ויחידה: 32 תרגילים לכיתה ח׳ בכוחות, שקול כוחות, החוק השלישי וזמן, מרחק ומהירות | [התרגול](https://moshezelinger.github.io/Amat_Physics/physics-practice/) |
 | `sky-deck/` | המצגת "מיפוי השמיים ומקומנו במערכת השמש", 30 שקפים | [המצגת](https://moshezelinger.github.io/Amat_Physics/sky-deck/) |
 | `sky-lab/` | לומדת מיפוי השמיים: 20 שאלות ודוח ביצוע להגשה | [הלומדה](https://moshezelinger.github.io/Amat_Physics/sky-lab/) |
+| `quiz_lab_velosity/` | משחק לימודי לתרגול חישוב זמן ומהירות | [המשחק](quiz_lab_velosity/dist/index.html) |
 
 המצגת והלומדה מתואמות: אותם צבעים, אותם סימונים ואותן דוגמאות. בכל שקף שיש לו תחנה מתאימה יש קישור "במעבדה: תחנה N".
 
 ## תרגול פיזיקה לכיתה ח׳: `physics-practice/`
 
 [פתיחת אתר התרגול](https://moshezelinger.github.io/Amat_Physics/physics-practice/). התרגול כולל 8 תרגילים בכל אחד מארבעת התחומים, עם בניית דרך פתרון, גרירה והקלדה של מספרים ויחידות, תרשימי כוחות ומשוב מיידי. נוספה הרחבה לכיתות ח׳ בשם [פרק 7 כוחות בחיי היום יום](https://moshezelinger.github.io/Amat_Physics/physics-practice/#book7), עם שאלות מהספר, איורים, בדיקות הבנה ופתרונות קצרים. [הוראות תחזוקה ומקורות התוכן](physics-practice/README.md) ו־[סיכום הבדיקות](physics-practice/QA.md) נמצאים בתיקיית התרגול.
+
+## המשחק: `quiz_lab_velosity/`
+
+משחק לימודי לתרגול חישוב זמן ומהירות. זהו תרגול מסכם של כיתה ז׳ עבור תלמידי כיתות ח׳.
+
+המשחק בנוי ב־React וב־Vite. הגרסה המוכנה לצפייה בדפדפן נמצאת ב־`quiz_lab_velosity/dist/` ומוגשת ב־GitHub Pages. הקוד המקורי נמצא ב־`quiz_lab_velosity/src/`.
+
+אחרי כל שינוי בקוד צריך לבנות מחדש ולהעלות גם את תיקיית `dist/`:
+
+```bash
+cd quiz_lab_velosity
+npm install
+npm run build -- --base=./
+```
+
+להרצה מקומית עם רענון אוטומטי: `npm run dev`.
 
 ## המצגת: `forces-deck/`
 
