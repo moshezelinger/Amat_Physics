@@ -115,7 +115,75 @@ dialog.stage-intro{max-width:700px;padding:clamp(28px,6vw,64px);border:0}.stage-
 <main class="paper" id="book6" hidden aria-labelledby="book6-heading">
  <div class="task-heading"><div><div class="eyebrow">פיזיקה לכיתות ז׳ · תרגול מהספר</div><h2 id="book6-heading">פרק 6 · עושים סדר במושגים</h2></div></div>
 <p class="muted">תרגול מעובד לפי פרק 6, עושים סדר במושגים, שאלות 1 עד 9 בעמודים 78 עד 80.</p>
-<section class="book6-opening"><h3>פתיחה בכיתה</h3><p>מתאמנת צעדה שני מטרים קדימה וחזרה למקום. איך ייתכן שגם ארבעה מטרים וגם אפס הם תשובות נכונות?</p>
+<section class="book6-opening"><h3>פתיחה בכיתה</h3><div id="motion6">
+<style>
+#motion6{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin-block:16px}
+#motion6 .choices6{display:flex;gap:7px;flex-wrap:wrap}
+#motion6 button{min-height:44px;padding:7px 13px;font-size:16px}
+#motion6 [aria-pressed=true]{background:var(--navy);color:var(--on-navy)}
+#motion6 .scene6{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:16px;align-items:center;margin-top:14px}
+#motion6 svg{display:block;width:100%;max-height:290px;background:var(--raised);border-radius:9px}
+#motion6 text{fill:var(--ink);font:16px var(--fd);text-anchor:middle}
+#motion6 p{margin:8px 0;line-height:1.45}
+#motion6 .answer6{border-inline-start:4px solid var(--net);padding-inline:12px}
+@media(max-width:720px){#motion6 .scene6{grid-template-columns:1fr;gap:6px}#motion6{padding:10px}#motion6 button{flex:auto}}
+</style>
+<div class="choices6" role="group" aria-label="בחירת הדגמה">
+<button>הלוך וחזור</button><button>אגרוף בקראטה</button><button>רבע הקפה</button><button>חצי הקפה</button><button>הקפה מלאה</button><button>העתק שלילי</button></div>
+<div class="scene6">
+<svg viewBox="0 0 340 260" role="img" dir="ltr"></svg>
+<div><p class="story6"></p><p><strong class="predict6"></strong></p>
+<div class="choices6"><button class="primary reveal6" aria-expanded="false" aria-controls="result6">הציגו את ההעתק</button><button class="quiet play6">הפעילו שוב</button></div>
+<div id="result6" class="answer6" hidden></div></div>
+</div></div>
+<script>
+(()=>{
+ const root=document.getElementById('motion6'), find=s=>root.querySelector(s);
+ const svg=find('svg'), reveal=find('.reveal6'), answer=find('#result6');
+ const buttons=[...root.querySelectorAll('[role=group] button')];
+ const cases=[
+ ['מתאמנת צעדה 2 מטרים קדימה וחזרה למקום.','איך ייתכן שגם 4 מטרים וגם אפס הם תשובות נכונות?','אורך הדרך הוא 4 מטרים. ההעתק אפס כי המתאמנת חזרה לנקודת ההתחלה.'],
+ ['עקבו אחרי האגרוף. הוא נע 50 ס״מ קדימה וחוזר לעמדת המוצא.','מה משתנה כשמחזירים את היד?','היד עוברת עוד 50 ס״מ. אורך הדרך הכולל הוא מטר אחד. ההעתק אפס.'],
+ ['רצתם 100 מטרים על מסלול מעגלי שהיקפו 400 מטרים.','איך תציירו את ההעתק אחרי רבע הקפה?','החץ עובר בקו ישר מהזינוק לסיום. אורכו כ־90 מטרים. הקשת שעברתם ארוכה יותר.'],
+ ['רצתם 200 מטרים על אותו מסלול מעגלי.','האם חץ ההעתק יעבור במרכז המעגל?','כן. החץ מחבר שתי נקודות מנוגדות ועובר במרכז. גודל ההעתק שווה לקוטר, כ־127 מטרים.'],
+ ['השלמתם הקפה של 400 מטרים.','מה קרה לחץ ההעתק בדרך חזרה לזינוק?','החץ התקצר עד שאורכו התאפס. עברתם 400 מטרים וחזרתם בדיוק למקום שממנו יצאתם.'],
+ ['ימינה הוא הכיוון החיובי. הלכתם ישר מסימון 5 מטרים לסימון 2 מטרים.','המיקום הסופי חיובי. האם גם ההעתק חיובי?','מחסרים את המיקום ההתחלתי מהמיקום הסופי.<br><bdi dir="ltr">Δx = 2 m − 5 m = −3 m</bdi><br>המינוס מציין תנועה שמאלה. אורך הדרך הוא 3 מטרים.']
+ ];
+ let current=0,shown=false,frame;
+ function draw(t){
+  const i=current,lap=i>=2&&i<=4,neg=i===5,back=!lap&&!neg;
+  const part=[0,0,.25,.5,1,0][i]*t,angle=2*Math.PI*part;
+  const x0=lap?170:neg?280:54,y0=lap?42:125;
+  const x=lap?170+88*Math.sin(angle):neg?280-135*t:54+232*(1-Math.abs(2*t-1));
+  const y=lap?130-88*Math.cos(angle):125;
+  const dist=Math.hypot(x-x0,y-y0);
+  const label=(a,b,str)=>'<text x="'+a+'" y="'+b+'">'+str+'</text>';
+  let base=lap?'<circle cx="170" cy="130" r="88" fill="none" stroke="var(--line)" stroke-width="13"/><circle cx="170" cy="130" r="3" fill="currentColor"/>'+label(170,21,dist<1&&t===1?'זינוק וסיום':'זינוק'):
+   '<path d="M30 125H315" stroke="var(--line)" stroke-width="5"/>';
+  if(neg)base+='<path d="M55 170H305l-9 -6m9 6l-9 6" fill="none" stroke="currentColor" stroke-width="2"/>'+Array.from({length:6},(_,j)=>label(55+45*j,194,j)).join('')+label(170,222,'מיקום במטרים')+label(280,101,'התחלה');
+  if(back)base+=label(54,92,'התחלה')+label(286,92,i?'50 ס״מ':'2 מטרים')+label(170,111,'קדימה')+(t>.5?label(170,164,'חזרה'):'');
+  const trail=lap?'<circle cx="170" cy="130" r="88" transform="rotate(-90 170 130)" pathLength="1" stroke-dasharray="'+part+' 1"/>':
+   '<path d="M'+x0+' 125H'+(back&&t>.5?286:x)+(back&&t>.5?'v16H'+x:'')+'"/>';
+  const v=shown&&dist>19?'<g transform="translate('+x0+' '+(neg?77:back?64:y0)+') rotate('+Math.atan2(y-y0,x-x0)*180/Math.PI+')"><path d="M0 0H'+(dist-13)+'" stroke="var(--net)" stroke-width="4"/><path d="M'+dist+' 0l-16 -8v16Z" fill="var(--net)"/></g>':'';
+  svg.innerHTML=base+'<g fill="none" stroke="var(--navy)" stroke-width="6">'+trail+'</g><circle cx="'+x0+'" cy="'+y0+'" r="8" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="'+x+'" cy="'+(back&&t>.5&&t<1?141:y)+'" r="6" fill="var(--navy)"/>'+v+(lap&&dist>1&&t===1?label(x+(i===2?40:0),y+(i===2?5:22),'סיום'):'')+(shown&&dist<1&&t===1?label(170,lap?140:207,'העתק אפס'):'');
+  svg.setAttribute('aria-label',cases[i][0]+(shown?' '+answer.textContent:''));
+ }
+ function select(i,animate,replay=false){
+  cancelAnimationFrame(frame);current=i;shown=replay;
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const [story,q,a]=cases[i];find('.story6').textContent=story;find('.predict6').textContent=q;
+  answer.innerHTML=a;answer.hidden=!shown;reveal.setAttribute('aria-expanded',shown);reveal.textContent=shown?'הסתירו את ההעתק':'הציגו את ההעתק';
+  if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return draw(1);
+  const start=performance.now();
+  function tick(now){const t=Math.min(1,Math.max(0,(now-start)/1800));draw(t);if(t<1)frame=requestAnimationFrame(tick)}
+  tick(start);
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>select(i,true));
+ find('.play6').onclick=()=>select(current,true,shown);
+ reveal.onclick=()=>{cancelAnimationFrame(frame);shown=!shown;answer.hidden=!shown;reveal.setAttribute('aria-expanded',shown);reveal.textContent=shown?'הסתירו את ההעתק':'הציגו את ההעתק';draw(1)};
+ select(0,false);
+})();
+</script>
 <button class="primary" id="book6-start">מעבר לתרגול השאלות</button>
 <div class="book6-video-grid"><figure class="book6-video"><figcaption>קאטה בקראטה</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/9s1sK3q9_vY" title="קאטה בקראטה"></iframe><p>עקבו אחרי כף רגל אחת. האם היא יכולה לעבור דרך ולסיים בדיוק במקום שבו התחילה?</p><a href="https://www.youtube.com/watch?v=9s1sK3q9_vY" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>קליעות עם כדור ענק</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/5_d-ON4ktkc" title="קליעות עם כדור ענק"></iframe><p>בחרו זריקה ועקבו אחרי מרכז הכדור. איפה הוא משנה כיוון גם בלי לפגוע בדבר?</p><a href="https://www.youtube.com/watch?v=5_d-ON4ktkc" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>יוסיין בולט ברחובות מנצ׳סטר</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/h0d69bXakUo" title="יוסיין בולט ברחובות מנצ׳סטר"></iframe><p>הריצה היא בקו ישר. איך תדעו איזה קטע של 50 מטר נמשך הכי מעט זמן?</p><a href="https://www.youtube.com/watch?v=h0d69bXakUo" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>גמר 400 מטר בריו</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/1flAN5Cwu0Q" title="גמר 400 מטר בריו"></iframe><p>השוו בין קווי הזינוק של הרצים לקו הסיום. האם כולם חוזרים בדיוק לנקודת הזינוק שלהם?</p><a href="https://www.youtube.com/watch?v=1flAN5Cwu0Q" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure></div>
 <details><summary>אתגר צפייה קצר, הריצה של בולט</summary>הזמנים מצטברים מרגע הזינוק. השתמשו בנתוני הספר, שבהם זמן הסיום גבוה במאית השנייה מהזמן בתיאור הסרטון. חשבו כמה זמן נמשך כל קטע.<div class="book6-table-wrap data"><table><tr><th>דרך במטרים</th><th>זמן בשניות</th></tr><tr><td><bdi class="math" dir="ltr">50</bdi></td><td><bdi class="math" dir="ltr">5.64</bdi></td></tr><tr><td><bdi class="math" dir="ltr">100</bdi></td><td><bdi class="math" dir="ltr">9.90</bdi></td></tr><tr><td><bdi class="math" dir="ltr">150</bdi></td><td><bdi class="math" dir="ltr">14.36</bdi></td></tr></table></div><details><summary>בדקו את החישוב</summary>הקטע הראשון נמשך 5.64 שניות. בשני <bdi dir="ltr">9.90 s − 5.64 s = 4.26 s</bdi> ובשלישי <bdi dir="ltr">14.36 s − 9.90 s = 4.46 s</bdi>. הקטע השני נמשך הכי מעט זמן.</details></details></section>

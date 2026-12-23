@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-version" content="units-paper-v6"><title>דרך ויחידה | דף חישוב</title>
+<meta name="app-version" content="units-paper-v6"><title>דרך ויחידה | כיתה ז׳, המרות ותיאור תנועה</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap">
 <style>
 /*__THEME__*/
@@ -62,13 +62,164 @@ dialog.stage-intro{max-width:700px;padding:clamp(28px,6vw,64px);border:0}.stage-
 @keyframes ink-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:620px){header,.setup,.paper,.below,footer{padding-inline:16px}header{padding-top:16px;padding-bottom:16px}h1{font-size:29px}.eyebrow{font-size:14px}.setup{gap:12px}.topics{width:100%;justify-content:space-between;gap:6px}.topics button{font-size:17px}.choose{width:100%}select{flex:1;width:0}.paper{padding-top:20px}h2{font-size:22px}.notes{font-size:16px}.equation{font-size:25px}.steps{gap:11px;font-size:14px}.actions .spacer{display:none}.actions .primary{flex:1}.result-line .quantity{font-size:24px;--fieldw:5.5em}dialog{padding:17px}.dialog-head h2{font-size:21px}.solution-paper{min-height:250px}.solution-paper .equation,.solution-results .quantity{font-size:25px}.tile{font-size:22px}.actions button{font-size:16px;padding:8px 10px}}
-</style>
+#book6 .book6-intro{margin-block:12px 20px}.book6-reference{display:grid;gap:10px;margin-bottom:22px}#book6 details{border:1px solid var(--line);border-radius:6px;padding:12px 16px}#book6 summary{font-weight:500;color:var(--navy);cursor:pointer;min-height:32px;padding-block:3px}#book6 summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}#book6-dots{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 24px}#book6-dots button{min-width:44px;font-family:var(--fd)}#book6-dots [aria-current=true]{background:var(--cyan-soft);border-color:var(--navy)}#book6-dots .done{color:var(--ok)}#book6-card{border-top:1px solid var(--line);padding-top:20px}#book6-title{scroll-margin-top:20px}.book6-prose{overflow-wrap:break-word}.book6-prose p{margin:12px 0}.book6-prose li{margin-block:7px}.book6-prose bdi{white-space:nowrap}.book6-prose code{unicode-bidi:isolate;direction:ltr}.book6-figure{margin:20px auto;max-width:700px}.book6-figure img{display:block;max-width:100%;max-height:540px;width:auto;height:auto;margin:auto;object-fit:contain;border:1px solid var(--line);border-radius:4px;background:#fff}.book6-figure figcaption{font-size:15px;color:var(--muted);margin-top:8px;text-align:center}.book6-vector{max-height:420px;direction:ltr}#book6 .book6-vector text{font:bold 24px Arial,sans-serif;fill:inherit}#book6 .book6-vector>g>text{font:22px Arial,sans-serif;fill:var(--ink)}.book6-table-wrap{max-width:100%;overflow:auto;scrollbar-width:thin;margin-block:18px}.book6-table-wrap:focus-visible{outline:2px solid var(--focus)}.book6-table-wrap table{border-collapse:collapse;width:100%;min-width:480px;font-size:17px}.book6-table-wrap th,.book6-table-wrap td{border:1px solid var(--line);padding:9px 12px;text-align:right}.book6-table-wrap th{background:var(--raised);font-weight:500}.book6-table-wrap td:empty{height:42px}.book6-checks{margin-top:25px}.book6-checks h4{font:500 21px var(--fd);margin:0}.book6-checks>p{font-size:16px;margin:8px 0 18px}.book6-check-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 18px;margin:14px 0;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.book6-check-row select{width:100%;font-size:17px}.book6-check-row select[aria-invalid=true]{border-color:var(--bad)}.book6-check-feedback{grid-column:1/-1;font-size:16px;margin:0;color:var(--bad-ink)}.book6-check-feedback.ok{color:var(--ok-ink)}#book6-solution{margin-top:24px}#book6-review{margin:18px 0}.book6-review-label{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}.book6-review-label input{width:22px;height:22px;flex-shrink:0;accent-color:var(--navy);margin-top:4px}#book6-finished{color:var(--ok)}#book6-total{margin-inline-start:auto}#book6-heading{font-size:26px}#book6-title{font-size:23px}#book6 .select-row{flex-wrap:wrap}#book6 .select-row select{max-width:450px;flex:1;min-width:180px}
+@media(max-width:640px){#book6-heading{font-size:23px}#book6 details{padding:10px 12px}.book6-check-row{grid-template-columns:minmax(0,1fr)}.book6-check-row select{max-width:100%;min-width:0}.book6-figure{margin:16px 0}.book6-figure figcaption{font-size:14px}.book6-table-wrap table{font-size:16px}.book6-table-wrap th,.book6-table-wrap td{padding:8px}#book6 .select-row select{min-width:140px}#book6-total{width:100%;margin:0}#book6 .actions button{flex:1}#book6-dots{gap:6px}.book6-check-feedback{font-size:15px}}
+.book6-opening{margin-block:22px 30px;padding-block:18px 24px;border-block:1px solid var(--line)}.book6-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-block:20px}.book6-video{margin:0;min-width:0}.book6-video figcaption{font-weight:500;margin-bottom:8px}.book6-video iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:5px;background:var(--raised)}.book6-video a{display:inline-block;padding-block:9px;min-height:44px}.book6-short iframe{aspect-ratio:9/16;max-width:230px;margin-inline:auto}.book6-wall-question{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;margin-top:16px}.book6-wall-question>img{width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:5px}.book6-wall-question ol{padding-inline-start:24px}.book6-start{display:inline-block;margin-top:18px;padding-block:8px;min-height:44px}#book6-card{scroll-margin-top:20px}@media(max-width:640px){.book6-video-grid,.book6-wall-question{grid-template-columns:minmax(0,1fr)}.book6-video-grid{gap:20px}.book6-wall-question>img{max-height:400px}.book6-short iframe{max-width:220px}}
+
+/* Question 1 drag table. Selection is blue; correct and wrong change only the cell colour. */
+.book6-fill{margin-top:22px}.book6-fill h4{font:500 21px var(--fd);margin:0}.book6-fill>p.muted{font-size:16px;margin:8px 0 14px;color:var(--ink)}
+.book6-bank .muted{color:var(--ink)}
+.book6-bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;min-height:64px;border:1px solid var(--line);border-radius:6px;background:var(--raised)}
+#book6 .book6-chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font:400 16px var(--fb);line-height:1.35;text-align:right;max-width:260px;min-height:44px;padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink)}
+:root{--chip-bg:color-mix(in srgb,var(--blue) 35%,var(--card))}
+#book6 .book6-chip{background:var(--chip-bg);border-color:var(--navy);color:var(--ink);font-weight:500}
+#book6 .book6-chip:hover{border-color:var(--ink)}
+#book6 .book6-chip.selected{background:var(--card);border-color:var(--navy);color:var(--ink);outline:2px solid var(--navy);outline-offset:2px}
+.book6-chip *,.book6-blank *{pointer-events:none}
+.book6-fill-wrap table{table-layout:fixed;min-width:640px}.book6-fill-wrap th:nth-child(2),.book6-fill-wrap th:nth-child(3){width:13%}.book6-fill-wrap th:nth-child(4){width:27%}
+/* Three states: given cells grey, empty slots light blue, cards solid blue. */
+.book6-fill-wrap td:not(.book6-blank-cell){background:var(--bg);color:var(--ink)}
+.book6-fill-wrap td.book6-blank-cell{padding:4px}
+#book6 .book6-blank{display:block;width:100%;min-height:52px;text-align:right;font:400 16px var(--fb);line-height:1.35;padding:6px 8px;border:1px solid var(--navy);border-radius:5px;background:var(--cyan-soft);color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
+#book6 .book6-blank.filled{cursor:grab;background:var(--chip-bg);border-color:var(--navy);color:var(--ink);font-weight:500}
+#book6 .book6-blank.over{outline:2px solid var(--navy);outline-offset:2px}
+#book6 .book6-blank.ok{font-weight:400;background:var(--ok-bg);border-color:var(--ok);color:var(--ink)}
+#book6 .book6-blank.bad{font-weight:400;background:var(--bad-bg);border-color:var(--bad);color:var(--ink)}
+.book6-fill-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.book6-fill .book6-check-feedback{margin-top:10px}
+.ghost.book6-ghost{font:500 16px var(--fb);direction:rtl;max-width:260px;border-radius:6px;background:var(--chip-bg);color:var(--ink)}
+#book6 .book6-chip:focus-visible,#book6 .book6-blank:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:640px){#book6 .book6-chip{font-size:15px;max-width:100%;padding:5px 10px}.book6-bank{gap:6px;padding:10px}.book6-fill-wrap{overflow:visible}.book6-fill-wrap table,.book6-fill-wrap tbody,.book6-fill-wrap tr,.book6-fill-wrap td{display:block;min-width:0;width:auto}.book6-fill-wrap thead{display:none}.book6-fill-wrap tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:4px 0}.book6-fill-wrap td,.book6-fill-wrap td.book6-blank-cell{border:0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center;padding:5px 10px}.book6-fill-wrap td::before{content:attr(data-label);font:500 14px var(--fd);color:var(--ink)}#book6 .book6-blank{min-height:44px}}
+
+.book6-plan{margin:6px 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;font-size:16px;background:var(--raised)}.book6-plan.plan-class{border-color:var(--navy);background:var(--cyan-soft)}#book6-dots .plan-class{border-color:var(--navy);border-width:1px}#book6-dots .plan-class::after{content:' · בכיתה';font-family:var(--fb);font-size:13px;color:var(--navy)}
+
+.topics{flex-wrap:wrap}.select-row{display:flex;gap:12px;align-items:center}
+#book6 .book6-check-row select{flex:none;width:100%}
+#book6 .motion{width:100%;max-width:520px;margin:12px auto;display:block;color:var(--ink);font:16px var(--fd)}
+#book6 .data table{min-width:0;max-width:610px}
+#book6 .data td,#book6 .data th{padding:6px;font-size:16px}
+#book6 textarea{display:block;width:100%;font:inherit;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}
+#book6 .book6-video p{margin:6px 0}
+#book6 details details{margin:10px 0}
+#book6 .book6-fill-wrap th:nth-child(n){width:auto}
+#book6 .message.no{color:var(--bad-ink);background:var(--bad-bg)}
+@media(max-width:640px){.topics small{display:none}.topics button{font-size:16px}#book6 .data td,#book6 .data th{font-size:14px;padding:4px}#book6 .math{white-space:normal;overflow-wrap:anywhere}}
+#delta{margin:14px auto}#delta .calc{display:flex;align-items:center;justify-content:center;gap:5px;font:21px var(--fm);margin:14px 0}#delta input{width:2.2em;min-height:44px;font:inherit;text-align:center;background:var(--cyan-soft);border:0;border-radius:5px}#delta input[aria-invalid=true]{outline:2px solid var(--bad)}#delta p{color:var(--bad-ink)}#delta p.ok{color:var(--ok-ink)}</style>
 </head>
 <body class="unit-calculation">
 <div class="stripe"></div>
-<header><div><div class="eyebrow">כיתה ז׳ • אורך, שטח וזמן</div><h1>דרך ויחידה</h1></div><button id="theme" class="quiet">ערכה כהה</button></header>
-<div class="setup"><nav class="topics" aria-label="נושא התרגול"><button data-topic="length" aria-pressed="true">אורך <small>8 תרגילים</small></button><button data-topic="area" aria-pressed="false">שטח <small>8 תרגילים</small></button><button data-topic="time" aria-pressed="false">זמן <small>8 תרגילים</small></button></nav><label class="choose">תרגיל <select id="exercise"></select></label></div>
-<main class="paper">
+<header><div><div class="eyebrow">כיתה ז׳ • המרות ותיאור תנועה</div><h1>דרך ויחידה</h1></div><button id="theme" class="quiet">ערכה כהה</button></header>
+<div class="setup"><nav id="topics" class="topics" aria-label="נושא התרגול"><button data-topic="length" aria-pressed="true">אורך <small>8 תרגילים</small></button><button data-topic="area" aria-pressed="false">שטח <small>8 תרגילים</small></button><button data-topic="time" aria-pressed="false">זמן <small>8 תרגילים</small></button><button data-book-chapter="6" aria-pressed="false">פרק 6 <small>תיאור תנועה</small></button></nav><label class="choose">תרגיל <select id="exercise"></select></label></div>
+<main class="paper" id="book6" hidden aria-labelledby="book6-heading">
+ <div class="task-heading"><div><div class="eyebrow">פיזיקה לכיתות ז׳ · תרגול מהספר</div><h2 id="book6-heading">פרק 6 · עושים סדר במושגים</h2></div></div>
+<p class="muted">תרגול מעובד לפי פרק 6, עושים סדר במושגים, שאלות 1 עד 9 בעמודים 78 עד 80.</p>
+<section class="book6-opening"><h3>פתיחה בכיתה</h3><div id="motion6">
+<style>
+#motion6{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin-block:16px}
+#motion6 .choices6{display:flex;gap:7px;flex-wrap:wrap}
+#motion6 button{min-height:44px;padding:7px 13px;font-size:16px}
+#motion6 [aria-pressed=true]{background:var(--navy);color:var(--on-navy)}
+#motion6 .scene6{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:16px;align-items:center;margin-top:14px}
+#motion6 svg{display:block;width:100%;max-height:290px;background:var(--raised);border-radius:9px}
+#motion6 text{fill:var(--ink);font:16px var(--fd);text-anchor:middle}
+#motion6 p{margin:8px 0;line-height:1.45}
+#motion6 .answer6{border-inline-start:4px solid var(--net);padding-inline:12px}
+@media(max-width:720px){#motion6 .scene6{grid-template-columns:1fr;gap:6px}#motion6{padding:10px}#motion6 button{flex:auto}}
+</style>
+<div class="choices6" role="group" aria-label="בחירת הדגמה">
+<button>הלוך וחזור</button><button>אגרוף בקראטה</button><button>רבע הקפה</button><button>חצי הקפה</button><button>הקפה מלאה</button><button>העתק שלילי</button></div>
+<div class="scene6">
+<svg viewBox="0 0 340 260" role="img" dir="ltr"></svg>
+<div><p class="story6"></p><p><strong class="predict6"></strong></p>
+<div class="choices6"><button class="primary reveal6" aria-expanded="false" aria-controls="result6">הציגו את ההעתק</button><button class="quiet play6">הפעילו שוב</button></div>
+<div id="result6" class="answer6" hidden></div></div>
+</div></div>
+<script>
+(()=>{
+ const root=document.getElementById('motion6'), find=s=>root.querySelector(s);
+ const svg=find('svg'), reveal=find('.reveal6'), answer=find('#result6');
+ const buttons=[...root.querySelectorAll('[role=group] button')];
+ const cases=[
+ ['מתאמנת צעדה 2 מטרים קדימה וחזרה למקום.','איך ייתכן שגם 4 מטרים וגם אפס הם תשובות נכונות?','אורך הדרך הוא 4 מטרים. ההעתק אפס כי המתאמנת חזרה לנקודת ההתחלה.'],
+ ['עקבו אחרי האגרוף. הוא נע 50 ס״מ קדימה וחוזר לעמדת המוצא.','מה משתנה כשמחזירים את היד?','היד עוברת עוד 50 ס״מ. אורך הדרך הכולל הוא מטר אחד. ההעתק אפס.'],
+ ['רצתם 100 מטרים על מסלול מעגלי שהיקפו 400 מטרים.','איך תציירו את ההעתק אחרי רבע הקפה?','החץ עובר בקו ישר מהזינוק לסיום. אורכו כ־90 מטרים. הקשת שעברתם ארוכה יותר.'],
+ ['רצתם 200 מטרים על אותו מסלול מעגלי.','האם חץ ההעתק יעבור במרכז המעגל?','כן. החץ מחבר שתי נקודות מנוגדות ועובר במרכז. גודל ההעתק שווה לקוטר, כ־127 מטרים.'],
+ ['השלמתם הקפה של 400 מטרים.','מה קרה לחץ ההעתק בדרך חזרה לזינוק?','החץ התקצר עד שאורכו התאפס. עברתם 400 מטרים וחזרתם בדיוק למקום שממנו יצאתם.'],
+ ['ימינה הוא הכיוון החיובי. הלכתם ישר מסימון 5 מטרים לסימון 2 מטרים.','המיקום הסופי חיובי. האם גם ההעתק חיובי?','מחסרים את המיקום ההתחלתי מהמיקום הסופי.<br><bdi dir="ltr">Δx = 2 m − 5 m = −3 m</bdi><br>המינוס מציין תנועה שמאלה. אורך הדרך הוא 3 מטרים.']
+ ];
+ let current=0,shown=false,frame;
+ function draw(t){
+  const i=current,lap=i>=2&&i<=4,neg=i===5,back=!lap&&!neg;
+  const part=[0,0,.25,.5,1,0][i]*t,angle=2*Math.PI*part;
+  const x0=lap?170:neg?280:54,y0=lap?42:125;
+  const x=lap?170+88*Math.sin(angle):neg?280-135*t:54+232*(1-Math.abs(2*t-1));
+  const y=lap?130-88*Math.cos(angle):125;
+  const dist=Math.hypot(x-x0,y-y0);
+  const label=(a,b,str)=>'<text x="'+a+'" y="'+b+'">'+str+'</text>';
+  let base=lap?'<circle cx="170" cy="130" r="88" fill="none" stroke="var(--line)" stroke-width="13"/><circle cx="170" cy="130" r="3" fill="currentColor"/>'+label(170,21,dist<1&&t===1?'זינוק וסיום':'זינוק'):
+   '<path d="M30 125H315" stroke="var(--line)" stroke-width="5"/>';
+  if(neg)base+='<path d="M55 170H305l-9 -6m9 6l-9 6" fill="none" stroke="currentColor" stroke-width="2"/>'+Array.from({length:6},(_,j)=>label(55+45*j,194,j)).join('')+label(170,222,'מיקום במטרים')+label(280,101,'התחלה');
+  if(back)base+=label(54,92,'התחלה')+label(286,92,i?'50 ס״מ':'2 מטרים')+label(170,111,'קדימה')+(t>.5?label(170,164,'חזרה'):'');
+  const trail=lap?'<circle cx="170" cy="130" r="88" transform="rotate(-90 170 130)" pathLength="1" stroke-dasharray="'+part+' 1"/>':
+   '<path d="M'+x0+' 125H'+(back&&t>.5?286:x)+(back&&t>.5?'v16H'+x:'')+'"/>';
+  const v=shown&&dist>19?'<g transform="translate('+x0+' '+(neg?77:back?64:y0)+') rotate('+Math.atan2(y-y0,x-x0)*180/Math.PI+')"><path d="M0 0H'+(dist-13)+'" stroke="var(--net)" stroke-width="4"/><path d="M'+dist+' 0l-16 -8v16Z" fill="var(--net)"/></g>':'';
+  svg.innerHTML=base+'<g fill="none" stroke="var(--navy)" stroke-width="6">'+trail+'</g><circle cx="'+x0+'" cy="'+y0+'" r="8" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="'+x+'" cy="'+(back&&t>.5&&t<1?141:y)+'" r="6" fill="var(--navy)"/>'+v+(lap&&dist>1&&t===1?label(x+(i===2?40:0),y+(i===2?5:22),'סיום'):'')+(shown&&dist<1&&t===1?label(170,lap?140:207,'העתק אפס'):'');
+  svg.setAttribute('aria-label',cases[i][0]+(shown?' '+answer.textContent:''));
+ }
+ function select(i,animate,replay=false){
+  cancelAnimationFrame(frame);current=i;shown=replay;
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const [story,q,a]=cases[i];find('.story6').textContent=story;find('.predict6').textContent=q;
+  answer.innerHTML=a;answer.hidden=!shown;reveal.setAttribute('aria-expanded',shown);reveal.textContent=shown?'הסתירו את ההעתק':'הציגו את ההעתק';
+  if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return draw(1);
+  const start=performance.now();
+  function tick(now){const t=Math.min(1,Math.max(0,(now-start)/1800));draw(t);if(t<1)frame=requestAnimationFrame(tick)}
+  tick(start);
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>select(i,true));
+ find('.play6').onclick=()=>select(current,true,shown);
+ reveal.onclick=()=>{cancelAnimationFrame(frame);shown=!shown;answer.hidden=!shown;reveal.setAttribute('aria-expanded',shown);reveal.textContent=shown?'הסתירו את ההעתק':'הציגו את ההעתק';draw(1)};
+ select(0,false);
+})();
+</script>
+<button class="primary" id="book6-start">מעבר לתרגול השאלות</button>
+<div class="book6-video-grid"><figure class="book6-video"><figcaption>קאטה בקראטה</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/9s1sK3q9_vY" title="קאטה בקראטה"></iframe><p>עקבו אחרי כף רגל אחת. האם היא יכולה לעבור דרך ולסיים בדיוק במקום שבו התחילה?</p><a href="https://www.youtube.com/watch?v=9s1sK3q9_vY" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>קליעות עם כדור ענק</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/5_d-ON4ktkc" title="קליעות עם כדור ענק"></iframe><p>בחרו זריקה ועקבו אחרי מרכז הכדור. איפה הוא משנה כיוון גם בלי לפגוע בדבר?</p><a href="https://www.youtube.com/watch?v=5_d-ON4ktkc" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>יוסיין בולט ברחובות מנצ׳סטר</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/h0d69bXakUo" title="יוסיין בולט ברחובות מנצ׳סטר"></iframe><p>הריצה היא בקו ישר. איך תדעו איזה קטע של 50 מטר נמשך הכי מעט זמן?</p><a href="https://www.youtube.com/watch?v=h0d69bXakUo" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>גמר 400 מטר בריו</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/1flAN5Cwu0Q" title="גמר 400 מטר בריו"></iframe><p>השוו בין קווי הזינוק של הרצים לקו הסיום. האם כולם חוזרים בדיוק לנקודת הזינוק שלהם?</p><a href="https://www.youtube.com/watch?v=1flAN5Cwu0Q" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure></div>
+<details><summary>אתגר צפייה קצר, הריצה של בולט</summary>הזמנים מצטברים מרגע הזינוק. השתמשו בנתוני הספר, שבהם זמן הסיום גבוה במאית השנייה מהזמן בתיאור הסרטון. חשבו כמה זמן נמשך כל קטע.<div class="book6-table-wrap data"><table><tr><th>דרך במטרים</th><th>זמן בשניות</th></tr><tr><td><bdi class="math" dir="ltr">50</bdi></td><td><bdi class="math" dir="ltr">5.64</bdi></td></tr><tr><td><bdi class="math" dir="ltr">100</bdi></td><td><bdi class="math" dir="ltr">9.90</bdi></td></tr><tr><td><bdi class="math" dir="ltr">150</bdi></td><td><bdi class="math" dir="ltr">14.36</bdi></td></tr></table></div><details><summary>בדקו את החישוב</summary>הקטע הראשון נמשך 5.64 שניות. בשני <bdi dir="ltr">9.90 s − 5.64 s = 4.26 s</bdi> ובשלישי <bdi dir="ltr">14.36 s − 9.90 s = 4.46 s</bdi>. הקטע השני נמשך הכי מעט זמן.</details></details></section>
+<div class="book6-reference"><details><summary>המלצה למורה</summary>פתחו בצעדים קדימה וחזרה. הדגימו את שאלות 1, 2, 3 ו־5. בשאלה 7 קראו יחד שורה אחת והשאירו את ההשוואות לתלמידים. לסיום בקשו להפוך את כיוון הציר בשאלה 9.</details>
+<details><summary>עיקרי הפרק</summary><div id="book6-summary-body"></div></details>
+<details><summary>דוגמה פתורה, הקואלה על הגזע</summary><div id="book6-example-body"></div></details>
+<details><summary>תרגול מקדים, כשהכיוון החיובי שמאלה</summary>כלב נע בקו ישר מהמקום <bdi dir="ltr">−2 m</bdi> עד <bdi dir="ltr">+2 m</bdi> בלי לשנות כיוון. לאיזה צד נע ומה ההעתק שלו? גררו או הקלידו מספרים ויחידה. בדקו את התוצאה.
+<form id="delta"><div class="book6-bank"></div>
+<div class="calc" dir="ltr"><span>ΔX =</span><input aria-label="מקום סופי" placeholder="?"> m <span>− (</span><input aria-label="מקום התחלתי" placeholder="?"> m )</div>
+<div class="calc" dir="ltr">= <input aria-label="העתק" placeholder="?"><input aria-label="יחידת אורך" placeholder="?"></div>
+<button class="primary">בדיקת החישוב</button> <button type="reset">איפוס</button><p role="status"></p></form><details><summary>בדקו את עצמכם</summary>הכלב נע שמאלה, בכיוון שבו המספרים גדלים. <bdi dir="ltr">ΔX = 2 m − (−2 m) = +4 m</bdi>.</details></details></div>
+<p>פתרו במחברת או כתבו כאן. בדקו את הבחירות והשוו את דרך הפתרון שלכם לפתרון הקצר.</p> <div class="select-row"><label for="book6-exercise">שאלה</label><select id="book6-exercise"></select><span class="muted" id="book6-total" role="status"></span></div>
+ <nav id="book6-dots" aria-label="בחירת שאלה בפרק 6"></nav>
+ <article id="book6-card" aria-labelledby="book6-title">
+  <h3 id="book6-title" tabindex="-1"></h3>
+  <p id="book6-plan" class="book6-plan" hidden></p>
+  <div id="book6-question" class="book6-prose"></div>
+  <p id="book6-assumption" class="hint" hidden></p>
+  <p id="book6-pending" hidden></p>
+  <div id="book6-practice">
+   <section id="book6-fill" class="book6-fill" hidden aria-labelledby="book6-fill-title">
+    <h4 id="book6-fill-title">מיון תנועות בגרירה</h4>
+    <p class="muted">גררו כל כרטיס למשבצת הריקה המתאימה. אפשר גם ללחוץ על כרטיס ואז על משבצת. לחיצה על משבצת מלאה מחזירה את הכרטיס. יש שני כרטיסים מיותרים.</p>
+    <div id="book6-bank" class="book6-bank" role="group" aria-label="כרטיסים להשלמת הטבלה"></div>
+    <div class="book6-table-wrap book6-fill-wrap" tabindex="0" role="region" aria-label="טבלת התנועות להשלמה"><table id="book6-fill-table"></table></div>
+    <div class="book6-fill-actions"><button id="book6-fill-check" class="primary">בדיקת הטבלה</button><button id="book6-fill-clear" class="quiet">ניקוי הטבלה</button></div>
+    <p id="book6-fill-result" class="book6-check-feedback" role="status" aria-live="polite" hidden></p>
+   </section>
+   <label for="book6-notes">דרך הפתרון שלי</label><textarea id="book6-notes" maxlength="12000" placeholder="כתבו הסבר או חישוב עם יחידות" rows="3"></textarea><small id="saved" class="muted">התשובות נשמרות בדפדפן הזה. את השרטוטים ציירו במחברת.</small>
+<section class="book6-checks" aria-labelledby="book6-checks-title"><h4 id="book6-checks-title">בדיקת הבנה</h4><p class="muted">הבחירות נבדקות כאן. את התשובה שכתבתם ואת התרשים השוו לפתרון.</p><div id="book6-checks"></div><button id="book6-check" class="primary">בדיקת התשובות</button></section>
+  </div>
+  <div id="book6-result" class="message" role="status" aria-live="polite" hidden></div>
+  <details id="book6-solution"><summary>פתרון קצר והשוואה</summary><div class="book6-prose" id="book6-solution-body"></div></details>
+  <div id="book6-review" hidden><label class="book6-review-label"><input type="checkbox" id="book6-reviewed"> השוויתי את הפתרון שלי לפתרון ותיקנתי לפי הצורך</label><button id="book6-finish">סימון כהושלם</button><p id="book6-finished" class="muted" hidden>✓ השאלה סומנה כהושלמה לאחר בדיקת הבנה והשוואה עצמית.</p></div>
+  <div class="actions"><button id="book6-back">לשאלה הקודמת</button><button id="book6-next" class="primary">לשאלה הבאה</button><span class="spacer"></span><button id="book6-reset" class="quiet">איפוס השאלה</button></div>
+ </article>
+</main>
+<main class="paper" id="paper">
 <h2 id="task-title"></h2>
 <ol id="progress" class="steps" aria-label="שלבי הפתרון"></ol>
 <div class="stage-bar"><div class="stage-title" id="stage-title"></div><button id="intro-open" class="quiet">הנחיה</button></div><ul class="notes" id="instructions" hidden></ul>
@@ -81,7 +232,7 @@ dialog.stage-intro{max-width:700px;padding:clamp(28px,6vw,64px);border:0}.stage-
 <details class="help"><summary>יחסי המרה ועזרה</summary><ul class="notes"><li id="topic-note"></li><li id="route-note"></li></ul><div id="references" class="refs math"></div></details>
 </main>
 <div class="below"><details class="quiz" id="quiz"><summary>שאלת הבנה: למה פותרים כך?</summary><div class="muted" id="quiz-count"></div><h3 id="quiz-question"></h3><div id="quiz-options" class="quiz-options"></div><div id="quiz-feedback" class="message" role="status" aria-live="polite" hidden></div><button id="quiz-next" class="quiet">שאלה נוספת</button></details></div>
-<footer><a href="with-skill.html" download="derech-veyachida.html">הורדת קובץ HTML</a><span>24 תרגילים, 8 בכל נושא</span></footer>
+<footer><a href="index.html" download="derech-veyachida.html">הורדת קובץ HTML</a><span>24 תרגילי המרה ו־9 שאלות בתנועה</span></footer>
 <dialog id="solution" aria-labelledby="solution-title"><div class="dialog-head"><h2 id="solution-title">פתרון על הדף, צעד אחר צעד</h2><button id="solution-close" class="quiet">סגירה</button></div><div id="solution-counter" class="muted"></div><div class="solution-paper"><div class="scroll" id="solution-scroll"><div id="solution-work" class="equation math"></div></div><div class="solution-results" id="solution-results"></div></div><div class="solution-status" id="solution-status" aria-live="polite"></div><div class="actions"><button id="solution-prev">חזור</button><button class="primary" id="solution-next">הצעד הבא</button><button id="solution-play" class="quiet" aria-pressed="false">נגינה</button><button id="solution-reset" class="quiet">מההתחלה</button></div></dialog>
 <dialog id="stage-intro" class="stage-intro" aria-labelledby="intro-title" aria-describedby="intro-text"><div class="muted" id="intro-count"></div><h2 id="intro-title"></h2><p id="intro-text"></p><button id="intro-continue" class="primary">המשך</button></dialog>
 <script>/*__CORE__*/</script>
@@ -126,7 +277,7 @@ $('#back').onclick=()=>{if(phase>0){phase--;first=null;selected=null;renderPhase
 /*__QUIZ__*/
 function renderQuiz(){quiz=questions();quizIndex%=quiz.length;const q=quiz[quizIndex];$('#quiz-count').textContent=`שאלה ${quizIndex+1} מתוך ${quiz.length}`;$('#quiz-question').textContent=q.q;$('#quiz-options').innerHTML=q.o.map((s,i)=>`<button data-answer="${i}">${s}</button>`).join('');message('quiz-feedback','',[])}
 $('#quiz-options').onclick=ev=>{const b=ev.target.closest('[data-answer]');if(!b)return;const i=+b.dataset.answer,q=quiz[quizIndex];$$('#quiz-options button').forEach(x=>x.classList.remove('chosen','wrong'));b.classList.add(i===q.a?'chosen':'wrong');message('quiz-feedback',i===q.a?'ok':'no',[q.f[i]])};$('#quiz-next').onclick=()=>{quizIndex=(quizIndex+1)%quiz.length;renderQuiz()};
-function selectTopic(key){topic=key;g=C.groups[key];$$('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===key)));$('#exercise').innerHTML=g.exercises.map((x,i)=>`<option value="${i}">${i+1}. ${C.quantity(g,i).name}: ${fmt(x[0])} ${g.names[x[1]]} ל${g.names[x[2]]}</option>`).join('');reset()}
+function selectTopic(key){Book6Practice.hide();chapterButton.setAttribute("aria-pressed","false");topic=key;g=C.groups[key];$$('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===key)));$('#exercise').innerHTML=g.exercises.map((x,i)=>`<option value="${i}">${i+1}. ${C.quantity(g,i).name}: ${fmt(x[0])} ${g.names[x[1]]} ל${g.names[x[2]]}</option>`).join('');reset()}
 $$('[data-topic]').forEach(b=>b.onclick=()=>selectTopic(b.dataset.topic));$('#exercise').onchange=reset;$('#reset').onclick=reset;
 function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').textContent=dark?'ערכה בהירה':'ערכה כהה';try{localStorage.setItem('data-theme',dark?'dark':'light')}catch{}}let saved;try{saved=localStorage.getItem('data-theme')}catch{}setTheme(saved?saved==='dark':matchMedia('(prefers-color-scheme:dark)').matches);$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme!=='dark');
 // One pointer lifecycle for mouse and touch. Tapping remains a separate fallback.
@@ -145,6 +296,173 @@ function showPhaseIntro(){if($('#stage-intro').open)return;$('#intro-count').tex
 $('#intro-continue').onclick=()=>{introSeen.add(phase);$('#stage-intro').close();const first=$('.entry')||$('#work .unit:not([disabled])');if(first){first.focus();if(first.tagName==='INPUT')first.select()}};
 $('#stage-intro').addEventListener('cancel',ev=>ev.preventDefault());
 $('#intro-open').onclick=showPhaseIntro;
-selectTopic('length');
+const Book6Checks=(()=>{
+ const question=(id,prompt,correct,distractors,reason,hint)=>{
+  const original=[correct,...distractors],shift=[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%original.length;
+  return {id,prompt,options:original.map((_,i)=>original[(i+shift)%original.length]),answer:(original.length-shift)%original.length,reason,hint};
+ };
+const questions={"1": [["1a", "מה קורה בשיא הקשת?", "הכדור ממשיך קדימה", ["הכדור נעצר לגמרי", "הכדור חוזר לזורקת"], "רק התנועה כלפי מעלה נעצרת לרגע.", "התבוננו במיקום האופקי רגע לפני השיא ואחריו."], ["1b", "מה מעקם את המסלול באוויר בהזנחת התנגדות האוויר?", "משיכת כדור הארץ", ["דחיפת היד לאחר השחרור", "הטבעת"], "כדור הארץ ממשיך למשוך את הכדור מטה.", "בדקו מי עדיין משפיע על הכדור אחרי השחרור."]], "2": [["2a", "מי משנה את הכיוון בדרך מ־A ל־B?", "דופן המסילה", ["משטח השולחן האופקי", "כדור הארץ"], "הדופן דוחפת את הכדור הצדה.", "חפשו גוף שיכול לדחוף במישור השולחן."], ["2b", "איזה מסלול מתאים אחרי היציאה?", "2", ["4", "1 או 3"], "ביציאה כיוון התנועה אופקי ימינה באיור.", "הניחו סרגל בכיוון החץ האחרון."]], "3": [["3a", "מתי גודל ההעתק אפס?", "כשחוזרים לנקודת המוצא", ["רק אם לא זזים", "בסיום כל משחק"], "נקודות ההתחלה והסיום חופפות.", "נסו לצייר מסלול סגור."], ["3b", "מהו ההעתק המרבי בגודלו?", "אורך האלכסון", ["סכום האורך והרוחב", "היקף המגרש"], "האלכסון מחבר בין הפינות הרחוקות ביותר.", "חפשו שתי נקודות רחוקות זו מזו בקו ישר."]], "4": [["4a", "מה מודד מד הנסיעה?", "אורך דרך", ["גודל העתק", "מקום על הציר"], "גם בחזרה הקריאה גדלה.", "חשבו מה יקרה בסיבוב מלא."], ["4b", "מהו גודל ההעתק בסוף החזרה?", "0 ק״מ", ["55 ק״מ", "132 ק״מ"], "חזרנו לאותו מקום.", "השוו את הסיום להתחלה המקורית."]], "5": [["5a", "מהו אורך הדרך?", "23 ס״מ", ["7 ס״מ", "13 ס״מ"], "כל ארבע הקפיצות מוסיפות לדרך.", "האם קפיצה בחזרה נחשבת בדרך?"], ["5b", "מהו ההעתק?", "7 ס״מ צפונה", ["7 ס״מ דרומה", "17 ס״מ צפונה"], "הדרור נשאר צפונית להתחלה.", "בדקו איזה זוג קפיצות ביטל את השינוי במיקום."]], "6": [["6a", "איזו תנועה מבטיחה שוויון?", "ישר בכיוון אחד", ["כל תנועה בקו ישר", "כל תנועה בקצב קבוע"], "אין עיקוף ואין חזרה על קטע.", "נסו ללכת קדימה ואחורה על אותו קו."], ["6b", "מתי ההעתק עצמו שלילי?", "כשהמקום הסופי קטן מההתחלתי", ["כשהדרך קצרה", "בכל תנועה שמאלה"], "הסימן נקבע לפי כיוון הציר.", "בדקו לאן מצביע החץ החיובי."]], "7": [["7a", "מה פירוש 5:10.12?", "5 דקות ו־10.12 שניות", ["5.1012 דקות", "5 שעות ו־10 דקות"], "הנקודתיים מפרידות בין דקות לשניות.", "בדקו מה בא לפני הנקודתיים."], ["7b", "מה אפשר להסיק מהשיאים בישראל?", "הזמנים קצרים יותר בקבוצות הבוגרות", ["כל רץ משתפר עם הגיל", "המרחק משתנה"], "ההשוואה היא בין קבוצות.", "האם עקבו אחרי אותו רץ?"], ["7c", "אצל מי הפער בשניות משיא העולם קטן יותר בבוגרים?", "גברים", ["נשים", "הפער זהה"], "הפערים הם 25.33 ו־43.33 שניות בהתאמה.", "המירו את ארבעת הזמנים לשניות."], ["7d", "אצל מי ההפרש בין עד גיל 20 לבוגרים גדול יותר בישראל?", "נשים", ["גברים", "זהה"], "ההפרש הוא 17.69 שניות לעומת 11.14.", "חסרו בכל עמודה את זמן הבוגרים מזמן קבוצת עד גיל 20."]], "8": [["8a", "בכמה התקצר זמן השיא בין השורה הראשונה לאחרונה?", "0.37 שניות", ["0.03 שניות", "0.47 שניות"], "משווים את שתי השורות הקיצוניות בזמן ההיסטורי.", "חסרו את זמן 2009 מזמן 1968."], ["8b", "מה אפשר לקבוע מהטבלה?", "לבולט שתי תוצאות שונות ב־2008", ["בולט התאמן יותר מפאוול", "בכל שנה נשבר שיא"], "שתי שורות מתייחסות לבולט באותה שנה.", "חפשו שתי שורות שתומכות בטענה."]], "9": [["9a", "מהו מקום האיש?", "0.5 ק״מ", ["1 ק״מ", "0 ק״מ"], "האיש נמצא באמצע בין אפס לאחד.", "ספרו מרווחים בין שתי שנתות ממוספרות."], ["9b", "מהו ההעתק עד הבית?", "⁦+2.5 km⁩", ["⁦−2.5 km⁩", "⁦+3 km⁩"], "הבית בכיוון החיובי ביחס לאיש.", "חסרו את מקום האיש ממקום הבית."], ["9c", "מה משתנה אם הופכים את כיוון הציר ושומרים על הראשית?", "סימן ההעתק", ["אורך הדרך", "המרחק בין האיש לבית"], "אותה תנועה מקבלת סימן הפוך.", "האם הזזנו את הבית?"]]};for(const k in questions)questions[k]=questions[k].map(a=>question(...a));const table={"columns": ["גוף", "תנועה", "צורת המסלול"], "rows": [{"cells": ["כדור סל", "נזרק קדימה ולמעלה", "קו עקום"], "blanks": [2]}, {"cells": ["מעלית", "עולה בפיר אנכי", "קו ישר"], "blanks": [2]}, {"cells": ["מושב בגלגל ענק", "מקיף את מרכז הגלגל", "קו עקום"], "blanks": [1]}, {"cells": ["כדור", "עולה ונופל אנכית בלי רוח", "קו ישר"], "blanks": [0]}], "distractors": ["קו שבור", "עולה במדרגות"]};
+ table.blanks=table.rows.flatMap((row,r)=>row.blanks.map(c=>({id:r+'-'+c,row:r,col:c,answer:row.cells[c]})));
+ // A fixed shuffle keeps card ids stable between visits; equal texts are interchangeable.
+ const texts=[...table.blanks.map(b=>b.answer),...table.distractors],score=t=>[...t].reduce((n,ch)=>(n*31+ch.charCodeAt(0))%9973,7);
+ table.cards=texts.map((text,i)=>({id:'k'+i,text})).sort((a,b)=>score(a.text+a.id)-score(b.text+b.id));
+ const cardText=id=>table.cards.find(c=>c.id===id)?.text;
+ const tableValidate=(placed={})=>table.blanks.map(b=>{const text=cardText(placed?.[b.id]);return {id:b.id,missing:!text,correct:text===b.answer};});
+ const validate=(number,answers={})=>(questions[number]||[]).map(q=>({id:q.id,missing:answers[q.id]==null||answers[q.id]==='',correct:answers[q.id]!==''&&answers[q.id]!=null&&Number(answers[q.id])===q.answer}));
+ const complete=(number,record={})=>!!questions[number]&&!!record.reviewed&&!!record.seenSolution&&!!record.checked&&validate(number,record.answers).every(x=>x.correct)&&(number!==1||tableValidate(record.table).every(x=>x.correct));
+ return {questions,validate,complete,table,tableValidate};
+})();
+const Book6Content={"exercises": [{"number": 1, "title": "הכדור בדרך לסל", "question": "שרטטו את מסלול הכדור מרגע שיצא מידי השחקנית ועד שפגע ברצפה. הניחו שהכדור עבר בסל בלי לגעת בטבעת או ברשת. מה משנה את כיוון תנועתו?", "solution": "בזריקה קדימה ולמעלה הכדור עולה בקשת, עובר בשיא וממשיך קדימה ולמטה. משיכת כדור הארץ פועלת גם בשיא. בגרירה, עקבו אחרי נקודה אחת בכל גוף. גם תנועה הלוך ושוב יכולה להישאר על אותו ישר.", "pending": false, "note": ""}, {"number": 2, "title": "הכדור יוצא מהמסילה", "question": "מבט מלמעלה. כדור נע לאורך מסילה חצי מעגלית מ־A עד B. מה גורם לו לפנות? בחרו את מסלול ההמשך על שולחן חלק ואופקי. התעלמו מהתנגדות האוויר.<svg class=\"motion\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"מבט מלמעלה. הכדור יוצא בתחתית חצי המעגל ימינה.\" direction=\"ltr\" fill=\"currentColor\"><g stroke=\"var(--navy)\" fill=\"none\" stroke-width=\"5\"><path d=\"M150 22a57 57 0 0 0 0 114\"/><path d=\"M119 32l-12 10 15 1M140 129l10 7 -12 4\"/></g><circle cx=\"150\" cy=\"22\" r=\"7\"/><text x=\"169\" y=\"17\">A</text><text x=\"138\" y=\"162\">B</text><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M150 136L285 173M150 136H285M150 136Q225 136 285 87M150 136A57 57 0 0 0 150 22\"/></g><text x=\"293\" y=\"179\">1</text><text x=\"293\" y=\"141\">2</text><text x=\"293\" y=\"92\">3</text><text x=\"215\" y=\"55\">4</text></svg>", "solution": "דופן המסילה דוחפת את הכדור ומשנה את כיוונו. בנקודה B מסתיימת הדחיפה הצִדית. הכדור ממשיך ישר ימינה בכיוון שהיה לו ברגע היציאה, לאורך המשיק למעגל.", "pending": false, "note": ""}, {"number": 3, "title": "על מגרש הכדורגל", "question": "תארו שלושה שינויי כיוון של הכדור וציינו מי השפיע עליו בכל פעם. מגרש מלבני באורך 200 מטר וברוחב 100 מטר. שחקן נע בו עשר דקות. מהו הגודל הקטן ביותר ומהו הגודל הגדול ביותר של ההעתק האפשרי? שרטטו את שני המצבים.", "solution": "רגל בועטת, יד השוער מסיטה וקורת השער מחזירה את הכדור. אם השחקן חזר להתחלה, ההעתק אפס. שתי פינות נגדיות הן הרחוקות ביותר. למי שמכיר את משפט פיתגורס, אורך האלכסון הוא <bdi class=\"math\" dir=\"ltr\">√((200 m)² + (100 m)²) ≈ 223.6 m</bdi>.", "pending": false, "note": ""}, {"number": 4, "title": "מה מודד מד המרחק?", "question": "בנסיעה מאשדוד לירושלים נמדדו 66 ק״מ בכביש ו־55 ק״מ בקו אווירי. הסבירו איך שתי המדידות יכולות להיות נכונות. מה יראה מד הנסיעה אם נחזור באותו כביש לנקודת המוצא?", "solution": "מד הנסיעה צובר את אורך הדרך, כולל הפיתולים. גודל ההעתק בהלוך הוא 55 ק״מ. בסוף החזרה <bdi class=\"math\" dir=\"ltr\">S = 66 km + 66 km = 132 km</bdi> וגודל ההעתק אפס.", "pending": false, "note": ""}, {"number": 5, "title": "הדרור ופירורי הלחם", "question": "סמנו את נקודת ההתחלה ושרטטו את קפיצות הדרור לפי הסדר. הוא קפץ 10 ס״מ צפונה, 3 דרומה, 5 מזרחה ו־5 מערבה. חשבו את אורך הדרך ואת ההעתק עם כיוון.", "solution": "לאורך הדרך מחברים את כל הקפיצות. <bdi class=\"math\" dir=\"ltr\">S = 10 cm + 3 cm + 5 cm + 5 cm = 23 cm</bdi>. הקפיצות מזרחה ומערבה מבטלות זו את זו בחישוב ההעתק. נשארו <bdi class=\"math\" dir=\"ltr\">10 cm − 3 cm = 7 cm</bdi> צפונה.", "pending": false, "note": ""}, {"number": 6, "title": "מתי הדרך שווה לגודל ההעתק?", "question": "תנו דוגמה מאימון קראטה שבו אורך הדרך של המתאמנת שווה לגודל ההעתק שלה. שנו פרט אחד כך שהשוויון יפסיק להתקיים.", "solution": "תנועה בקו ישר בלי להפוך כיוון נותנת שוויון. למשל, 3 מטרים קדימה. אם חוזרים מטר אחד, הדרך היא 4 מטרים וגודל ההעתק 2 מטרים. עצירה לבדה אינה משנה את השוויון.", "pending": false, "note": ""}, {"number": 7, "title": "קוראים טבלת ריצה של 2,000 מטר", "question": "הטבלה ההיסטורית מהספר מציגה תוצאות בריצה לאותו מרחק. מה נמדד ובאילו יחידות? השוו בין קבוצות הגיל בישראל, בין הבוגרים לשיאי העולם ובין הבוגרים לקבוצת עד גיל 20. תמכו בכל טענה במספרים.<div class=\"book6-table-wrap data\"><table><tr><th>קבוצה</th><th>נשים</th><th>גברים</th></tr><tr><td>עולם, בוגרים</td><td><bdi class=\"math\" dir=\"ltr\">5:25.36</bdi></td><td><bdi class=\"math\" dir=\"ltr\">4:44.79</bdi></td></tr><tr><td>ישראל, בוגרים</td><td><bdi class=\"math\" dir=\"ltr\">6:08.69</bdi></td><td><bdi class=\"math\" dir=\"ltr\">5:10.12</bdi></td></tr><tr><td>ישראל, עד גיל 20</td><td><bdi class=\"math\" dir=\"ltr\">6:26.38</bdi></td><td><bdi class=\"math\" dir=\"ltr\">5:21.26</bdi></td></tr><tr><td>ישראל, עד גיל 18</td><td><bdi class=\"math\" dir=\"ltr\">6:29.50</bdi></td><td><bdi class=\"math\" dir=\"ltr\">5:28.99</bdi></td></tr><tr><td>ישראל, עד גיל 16</td><td><bdi class=\"math\" dir=\"ltr\">6:36.52</bdi></td><td><bdi class=\"math\" dir=\"ltr\">5:39.25</bdi></td></tr></table></div>", "solution": "קוראים דקות, שניות ומאיות שנייה. בשתי העמודות הישראליות הזמן קטן ככל שקבוצת הגיל עולה. אלו שיאים של קבוצות שונות, ואין כאן מעקב אחרי אותם אנשים.<p>הפער מהשיא העולמי אצל הגברים הוא <bdi class=\"math\" dir=\"ltr\">310.12 s − 284.79 s = 25.33 s</bdi> ואצל הנשים <bdi class=\"math\" dir=\"ltr\">368.69 s − 325.36 s = 43.33 s</bdi>.</p>במעבר מעד גיל 20 לבוגרים ההפרש אצל הנשים הוא <bdi class=\"math\" dir=\"ltr\">386.38 s − 368.69 s = 17.69 s</bdi> ואצל הגברים <bdi class=\"math\" dir=\"ltr\">321.26 s − 310.12 s = 11.14 s</bdi>.", "pending": false, "note": ""}, {"number": 8, "title": "מה מספרים שיאי 100 מטר?", "question": "לפניכם מבחר משיאי הגברים בטבלת הספר. כתבו שלוש טענות ובססו כל אחת בעזרת נתונים. נסחו גם שאלה שאי אפשר לענות עליה מהטבלה.<div class=\"book6-table-wrap data\"><table><tr><th>שנה</th><th>אצן</th><th>מדינה</th><th>זמן (s)</th></tr><tr><td><bdi class=\"math\" dir=\"ltr\">1968</bdi></td><td>היינס</td><td>ארה״ב</td><td><bdi class=\"math\" dir=\"ltr\">9.95</bdi></td></tr><tr><td><bdi class=\"math\" dir=\"ltr\">1991</bdi></td><td>לואיס</td><td>ארה״ב</td><td><bdi class=\"math\" dir=\"ltr\">9.86</bdi></td></tr><tr><td><bdi class=\"math\" dir=\"ltr\">1996</bdi></td><td>ביילי</td><td>קנדה</td><td><bdi class=\"math\" dir=\"ltr\">9.84</bdi></td></tr><tr><td><bdi class=\"math\" dir=\"ltr\">1999</bdi></td><td>גרין</td><td>ארה״ב</td><td><bdi class=\"math\" dir=\"ltr\">9.79</bdi></td></tr><tr><td><bdi class=\"math\" dir=\"ltr\">2005</bdi></td><td>פאוול</td><td>ג׳מייקה</td><td><bdi class=\"math\" dir=\"ltr\">9.765</bdi></td></tr><tr><td><bdi class=\"math\" dir=\"ltr\">2007</bdi></td><td>פאוול</td><td>ג׳מייקה</td><td><bdi class=\"math\" dir=\"ltr\">9.74</bdi></td></tr><tr><td><bdi class=\"math\" dir=\"ltr\">2008</bdi></td><td>בולט</td><td>ג׳מייקה</td><td><bdi class=\"math\" dir=\"ltr\">9.72</bdi></td></tr><tr><td><bdi class=\"math\" dir=\"ltr\">2008</bdi></td><td>בולט</td><td>ג׳מייקה</td><td><bdi class=\"math\" dir=\"ltr\">9.69</bdi></td></tr><tr><td><bdi class=\"math\" dir=\"ltr\">2009</bdi></td><td>בולט</td><td>ג׳מייקה</td><td><bdi class=\"math\" dir=\"ltr\">9.58</bdi></td></tr></table></div>", "solution": "דוגמאות לטענות מבוססות. בין 1968 ל־2009 התקצר זמן השיא ב־<bdi class=\"math\" dir=\"ltr\">9.95 s − 9.58 s = 0.37 s</bdi>. בשנת 2008 בולט שיפר את זמנו ב־<bdi class=\"math\" dir=\"ltr\">9.72 s − 9.69 s = 0.03 s</bdi>. כל חמש התוצאות האחרונות במבחר שייכות לאצנים מג׳מייקה. אין מידע על שיטות האימון שלהם.", "pending": false, "note": ""}, {"number": 9, "title": "בדרך הביתה", "question": "קראו את הציר. מהו מקומו של האיש ומהו מקום הבית? כתבו את ההעתק עד הבית בעזרת המקום הסופי והמקום ההתחלתי. מה יהיה סימן ההעתק בדרך חזרה?<svg class=\"motion\" viewBox=\"0 0 360 124\" role=\"img\" aria-label=\"ציר מקום בקילומטרים. האיש בסימון הראשון אחרי אפס והבית מעל שלוש.\" direction=\"ltr\" fill=\"currentColor\"><path stroke=\"currentColor\" stroke-width=\"2\" d=\"M12 85H345l-8 -5m8 5l-8 5\"/><text x=\"296\" y=\"63\">X (km)</text>\n<g stroke=\"var(--navy)\" stroke-width=\"3\" fill=\"none\"><path d=\"M55 85l3 -15 6 -8 4 10 7 2M63 64l-10 2 -5 7M58 70l10 5 3 10\"/><circle cx=\"65\" cy=\"54\" r=\"5\"/><path d=\"M213 85V57l18 -16 18 16V85ZM226 85V68h10V85\"/></g><path stroke=\"currentColor\" d=\"M27 79v13\"/><text x=\"27\" y=\"113\" text-anchor=\"middle\">0</text><path stroke=\"currentColor\" d=\"M61 79v13\"/><path stroke=\"currentColor\" d=\"M95 79v13\"/><text x=\"95\" y=\"113\" text-anchor=\"middle\">1</text><path stroke=\"currentColor\" d=\"M129 79v13\"/><path stroke=\"currentColor\" d=\"M163 79v13\"/><text x=\"163\" y=\"113\" text-anchor=\"middle\">2</text><path stroke=\"currentColor\" d=\"M197 79v13\"/><path stroke=\"currentColor\" d=\"M231 79v13\"/><text x=\"231\" y=\"113\" text-anchor=\"middle\">3</text><path stroke=\"currentColor\" d=\"M265 79v13\"/><path stroke=\"currentColor\" d=\"M299 79v13\"/><text x=\"299\" y=\"113\" text-anchor=\"middle\">4</text></svg>", "solution": "בין שני מספרים שלמים יש שני מרווחים שווים, לכן כל מרווח מייצג חצי קילומטר. <bdi class=\"math\" dir=\"ltr\">X₁ = 0.5 km</bdi>, <bdi class=\"math\" dir=\"ltr\">X₂ = 3 km</bdi>. ההעתק לבית הוא <bdi class=\"math\" dir=\"ltr\">ΔX = 3 km − 0.5 km = +2.5 km</bdi>. בחזרה מחליפים בין המקומות ומקבלים <bdi class=\"math\" dir=\"ltr\">ΔX = −2.5 km</bdi>.", "pending": false, "note": ""}], "summary": "<p><b>אורך הדרך S</b> הוא סכום אורכי כל קטעי המסלול. <b>מקום X</b> הוא הערך שקוראים על ציר. בוחרים ראשית, כיוון חיובי וקנה מידה.</p><p><b>העתק על ציר</b> הוא השינוי במקום. מחסרים את המקום ההתחלתי מהמקום הסופי. <bdi dir=\"ltr\">ΔX = X₂ − X₁</bdi>. הסימן מתאר כיוון. במישור, גודל ההעתק הוא המרחק בקו ישר בין ההתחלה לסיום.</p><p>מקום, דרך והעתק נמדדים ביחידות אורך. בטבלת מדידות כותבים בראש כל עמודה את שם הגודל ואת יחידת המידה.</p>", "example": "קואלה טיפסה 2 מטרים וירדה 1.5 מטרים לאורך אותו גזע. בחרו את נקודת ההתחלה כאפס ואת הכיוון מעלה כחיובי. מה הדרך ומה ההעתק?", "exampleSolution": "מחברים את שני הקטעים כדי למצוא את הדרך. <bdi class=\"math\" dir=\"ltr\">S = 2 m + 1.5 m = 3.5 m</bdi>.<p>הקואלה סיימה חצי מטר מעל נקודת ההתחלה. <bdi class=\"math\" dir=\"ltr\">ΔX = 0.5 m − 0 m = +0.5 m</bdi>.</p>"};const Book6Plan={"1": {"k": "class", "t": "בכיתה", "w": "עקבו באצבע אחרי מרכז הכדור. הבחינו בין צורת המסלול לבין כיוון התנועה."}, "2": {"k": "class", "t": "בכיתה", "w": "כסו את ההמשכים ובקשו מהכיתה לנבא את הכיוון."}, "3": {"k": "class", "t": "בכיתה", "w": "השוו בין שתי ריצות שונות שמסתיימות באותה נקודה."}, "4": {"k": "self", "t": "עבודה עצמית", "w": "נסו לפתור לפני פתיחת הפתרון."}, "5": {"k": "class", "t": "בכיתה", "w": "בקשו לצייר בצבע נוסף חץ מנקודת ההתחלה לנקודת הסיום."}, "6": {"k": "self", "t": "עבודה עצמית", "w": "נסו לפתור לפני פתיחת הפתרון."}, "7": {"k": "class", "t": "בכיתה", "w": "הדגימו איך ממירים דקות לשניות לפני חיסור."}, "8": {"k": "self", "t": "עבודה עצמית", "w": "נסו לפתור לפני פתיחת הפתרון."}, "9": {"k": "self", "t": "עבודה עצמית", "w": "נסו לפתור לפני פתיחת הפתרון."}};
+const Book6Practice=(()=>{
+ const $=s=>document.querySelector(s),escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const key='physics-practice-book6-v1',data=Book6Content,checks=Book6Checks;
+ let state={schema:1,current:1,records:{}},active=false;
+ try{const value=JSON.parse(localStorage.getItem(key)||'null');if(value?.schema===1&&value.records&&typeof value.records==='object'&&!Array.isArray(value.records)){state=value;state.current=data.exercises.some(x=>x.number===value.current)?value.current:1;}}catch{}
+ const exercise=()=>data.exercises.find(x=>x.number===state.current);
+ function record(){let r=state.records[state.current];if(!r||typeof r!=='object'||Array.isArray(r))r=state.records[state.current]={};if(!r.answers||typeof r.answers!=='object'||Array.isArray(r.answers))r.answers={};r.notes=typeof r.notes==='string'?r.notes.slice(0,12000):'';return r;}
+ function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{$('#saved').textContent='השמירה אינה זמינה. השאירו את הדף פתוח.';}}
+ const finished=number=>!!state.records[number]?.finished&&checks.complete(number,state.records[number]);
+ function hash(number){try{history.replaceState(null,'','#book6-q'+number);}catch{}}
+ function status(kind,text){const box=$('#book6-result');box.hidden=!text;box.className='message '+(kind||'');box.textContent=text;}
+ function progress(){
+  $('#book6-total').textContent=`${data.exercises.filter(x=>!x.pending&&finished(x.number)).length} מתוך 9 שאלות הושלמו`;
+  $('#book6-exercise').innerHTML=data.exercises.map(x=>`<option value="${x.number}" ${x.number===state.current?'selected':''}>${x.number}. ${escape(x.title)}${Book6Plan[x.number]?' · '+(Book6Plan[x.number].k==='class'?'בכיתה':'עצמי'):''}${x.pending?' (איור חסר)':finished(x.number)?' ✓':''}</option>`).join('');
+  $('#book6-dots').innerHTML=data.exercises.map(x=>`<button data-book6-question="${x.number}" class="${finished(x.number)?'done':''} ${Book6Plan[x.number]?'plan-'+Book6Plan[x.number].k:''}" aria-current="${x.number===state.current}" aria-label="שאלה ${x.number}: ${escape(x.title)}${Book6Plan[x.number]?', המלצה: '+Book6Plan[x.number].t:''}${x.pending?', איור חסר':finished(x.number)?', הושלמה':''}">${x.number}${x.pending?' · איור חסר':finished(x.number)?' ✓':''}</button>`).join('');
+  $('#book6-finished').hidden=!finished(state.current);
+ }
+ function render(){
+  const x=exercise(),r=record();progress();$('#book6-notes').value=r.notes;
+  $('#book6-title').textContent=`שאלה ${x.number}: ${x.title}`;
+  {const pl=Book6Plan[x.number],el=$('#book6-plan');el.hidden=!pl;if(pl){el.className='book6-plan plan-'+pl.k;el.innerHTML=`<strong>המלצה למורה: ${escape(pl.t)}.</strong> ${escape(pl.w)}`;}}
+  $('#book6-question').innerHTML=x.question;$('#book6-assumption').hidden=!x.note;$('#book6-assumption').textContent=x.note;
+  $('#book6-pending').hidden=!x.pending;$('#book6-practice').hidden=x.pending;$('#book6-reset').hidden=x.pending;
+  $('#book6-solution-body').innerHTML=x.solution;
+  $('#book6-solution').open=false;$('#book6-review').hidden=x.pending||!r.seenSolution;$('#book6-reviewed').checked=!!r.reviewed;
+  $('#book6-checks').innerHTML=(checks.questions[x.number]||[]).map(q=>`<div class="book6-check-row"><label for="book6-${q.id}">${escape(q.prompt)}</label><select id="book6-${q.id}" data-book6-check="${q.id}" aria-describedby="book6-feedback-${q.id}"><option value="">בחרו תשובה</option>${q.options.map((v,i)=>`<option value="${i}" ${String(r.answers[q.id])===String(i)?'selected':''}>${escape(v)}</option>`).join('')}</select><p id="book6-feedback-${q.id}" class="book6-check-feedback" hidden></p></div>`).join('');
+  const fill=!!checks.table&&x.number===1;$('#book6-fill').hidden=!fill;
+  if(fill){selected=null;renderFill();}
+  $('#book6-back').disabled=x.number===1;$('#book6-next').disabled=x.number===9;
+  status('', '');if(r.checked&&!x.pending)results(false);
+ }
+ /* Question 1: drag cards from the bank into blank table cells. Click, tap and keyboard work too. */
+ const T=checks.table,cols=T?.columns||[];let selected=null,drag=null,suppress=false;
+ const fmt=t=>escape(t).replace(/\b[A-Za-z_]+\b/g,'<bdi dir="ltr">$&</bdi>');
+ const cardText=id=>T.cards.find(c=>c.id===id)?.text;
+ function placed(){const r=record();if(!r.table||typeof r.table!=='object'||Array.isArray(r.table))r.table={};for(const [b,c] of Object.entries(r.table))if(!T.blanks.some(x=>x.id===b)||!cardText(c))delete r.table[b];return r.table;}
+ const hints=['איזה גוף אפשר לזרוק אנכית?','עקבו אחרי מושב אחד ביחס למרכז הגלגל.','דמיינו קו שמחבר את כל המקומות שבהם עבר הגוף.'];
+ function renderFill(){
+  const p=placed(),used=new Set(Object.values(p)),r=record(),vs=r.tableChecked?checks.tableValidate(p):[];
+  const bank=T.cards.filter(c=>!used.has(c.id));
+  $('#book6-bank').innerHTML=bank.length?bank.map(c=>`<button type="button" class="book6-chip${selected===c.id?' selected':''}" data-card="${c.id}" aria-pressed="${selected===c.id}">${fmt(c.text)}</button>`).join(''):'<span class="muted">כל הכרטיסים הנדרשים בטבלה.</span>';
+  $('#book6-fill-table').innerHTML='<thead><tr>'+cols.map(c=>`<th scope="col">${escape(c)}</th>`).join('')+'</tr></thead><tbody>'+T.rows.map((row,ri)=>'<tr>'+row.cells.map((cell,ci)=>{
+   const label=` data-label="${escape(cols[ci])}"`;
+   if(!row.blanks.includes(ci))return `<td${label}><span>${fmt(cell)}</span></td>`;
+   const id=ri+'-'+ci,card=p[id],v=vs.find(x=>x.id===id),state=v&&!v.missing?(v.correct?' ok':' bad'):'';
+   const where=`${escape(cols[ci])}, שורה ${ri+1}`;
+   return `<td class="book6-blank-cell"${label}><button type="button" class="book6-blank${card?' filled':''}${state}" data-blank="${id}"${card?` data-card="${card}"`:''} aria-label="${where}: ${card?escape(cardText(card))+'. לחצו להחזרה':'משבצת ריקה'}">${card?fmt(cardText(card)):''}</button></td>`;
+  }).join('')+'</tr>').join('')+'</tbody>';
+  fillMessage();
+ }
+ function fillMessage(){
+  const r=record(),box=$('#book6-fill-result');if(!r.tableChecked){box.hidden=true;return;}
+  const vs=checks.tableValidate(placed()),wrong=vs.filter(x=>!x.missing&&!x.correct),missing=vs.filter(x=>x.missing).length;
+  box.hidden=false;
+  if(!wrong.length&&!missing){box.className='book6-check-feedback ok';box.textContent='✓ נכון. כל המשבצות במקומן. השוו גם לפתרון הקצר.';return;}
+  box.className='book6-check-feedback';
+  if(!wrong.length){box.textContent=`השלימו את הטבלה. ${missing===1?'נותרה משבצת ריקה אחת':'נותרו '+missing+' משבצות ריקות'}.`;return;}
+  box.textContent=`✗ לא נכון. ${wrong.length===1?'משבצת אחת אינה במקומה':wrong.length+' משבצות אינן במקומן'}${missing?`, ו־${missing===1?'אחת ריקה':missing+' ריקות'}`:''}. לחצו על משבצת אדומה כדי להחזיר את הכרטיס ונסו שוב. רמז: ${hints[T.blanks.find(b=>b.id===wrong[0].id).col]}`;
+ }
+ function fillChanged(focusBlank){const r=record();r.tableChecked=false;invalidate();save();renderFill();if(focusBlank)$(`[data-blank="${focusBlank}"]`)?.focus();}
+ function put(blank,card){const p=placed();for(const [b,c] of Object.entries(p))if(c===card)delete p[b];p[blank]=card;selected=null;fillChanged(blank);}
+ function takeBack(blank){const p=placed();delete p[blank];fillChanged(blank);}
+ function fillClick(ev){
+  if(suppress)return;const chip=ev.target.closest('.book6-chip'),blank=ev.target.closest('.book6-blank');
+  if(chip){selected=selected===chip.dataset.card?null:chip.dataset.card;renderFill();$(`.book6-chip[data-card="${chip.dataset.card}"]`)?.focus();return;}
+  if(blank){if(selected)put(blank.dataset.blank,selected);else if(blank.dataset.card)takeBack(blank.dataset.blank);}
+ }
+ function endDrag(){if(!drag)return;drag.ghost?.remove();for(const el of document.querySelectorAll('.book6-blank.over'))el.classList.remove('over');try{drag.el.releasePointerCapture(drag.id);}catch{}drag=null;}
+ function dragStart(ev){const el=ev.target.closest('.book6-chip,.book6-blank[data-card]');if(!el||ev.button!==0)return;endDrag();drag={el,id:ev.pointerId,x:ev.clientX,y:ev.clientY,card:el.dataset.card,from:el.dataset.blank,ghost:null};try{el.setPointerCapture(ev.pointerId);}catch{}}
+ function dragMove(ev){
+  if(!drag||ev.pointerId!==drag.id)return;
+  if(!drag.ghost&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>8){drag.ghost=document.createElement('div');drag.ghost.className='ghost book6-ghost';drag.ghost.innerHTML=fmt(cardText(drag.card));document.body.append(drag.ghost);}
+  if(!drag.ghost)return;drag.ghost.style.left=ev.clientX+'px';drag.ghost.style.top=ev.clientY+'px';
+  const over=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.book6-blank');for(const el of document.querySelectorAll('.book6-blank.over'))if(el!==over)el.classList.remove('over');over?.classList.add('over');
+ }
+ function dragEnd(ev){
+  if(!drag||ev.pointerId!==drag.id)return;const d=drag,moved=!!d.ghost;endDrag();if(!moved)return;
+  suppress=true;setTimeout(()=>suppress=false,0);
+  const target=document.elementFromPoint(ev.clientX,ev.clientY),blank=target?.closest('.book6-blank');
+  if(blank)put(blank.dataset.blank,d.card);else if(d.from&&target?.closest('#book6-bank'))takeBack(d.from);
+ }
+ function fillCheck(){record().tableChecked=true;save();renderFill();const bad=$('.book6-blank.bad');if(bad)bad.focus();}
+ function results(focus){
+  const r=record(),x=exercise(),vs=checks.validate(x.number,r.answers);
+  for(const result of vs){const q=checks.questions[x.number].find(q=>q.id===result.id),el=$('#book6-'+q.id),feedback=$('#book6-feedback-'+q.id);el.setAttribute('aria-invalid',String(!result.correct));feedback.hidden=false;feedback.className='book6-check-feedback '+(result.correct?'ok':'');feedback.textContent=result.correct?'✓ נכון. '+q.reason:result.missing?'בחרו תשובה כדי לבדוק.':'✗ לא נכון. '+q.hint;}
+  const wrong=vs.find(x=>!x.correct);
+  if(wrong){status('no','✗ השלימו או תקנו את הבחירות המסומנות.');if(focus)$('#book6-'+wrong.id).focus();return false;}
+  status('ok','✓ נכון. השלמתם את בדיקת ההבנה. השוו גם את דרך הפתרון שלכם לפתרון.');return true;
+ }
+ function invalidate(){const r=record();r.finished=false;r.reviewed=false;r.checked=false;$('#book6-reviewed').checked=false;status('','');progress();}
+ function load(number,focus=true){endDrag();if(!data.exercises.some(x=>x.number===Number(number)))return;state.current=Number(number);render();save();if(active)hash(state.current);if(focus){$('#book6-title').focus();$('#book6-title').scrollIntoView();}}
+ function show(){
+  active=true;$('#paper').hidden=true;$('.choose').hidden=$('.below').hidden=true;$('#book6').hidden=false;
+  for(const button of document.querySelectorAll('#topics button'))button.setAttribute('aria-pressed',String(button.dataset.bookChapter==='6'));
+  const match=location.hash.match(/^#book6-q(\d+)$/);load(match?Number(match[1]):state.current,false);hash(state.current);
+ }
+ function hide(){const wasActive=active;active=false;$('#book6').hidden=true;$('#paper').hidden=false;$('.choose').hidden=$('.below').hidden=false;if(wasActive&&location.hash.startsWith('#book6')){try{history.replaceState(null,'',location.pathname+location.search);}catch{}}}
+ function mount(){
+  $('#book6-notes').oninput=ev=>{const r=record();r.notes=ev.target.value;r.finished=false;r.reviewed=false;$('#book6-reviewed').checked=false;progress();save();};
+  $('#book6-start').onclick=()=>{ $('#book6-dots').scrollIntoView();$('#book6-title').focus({preventScroll:true}) };
+  $('#book6-summary-body').innerHTML=data.summary;$('#book6-example-body').innerHTML=data.example+'<h4>פתרון קצר</h4>'+data.exampleSolution;
+  $('#book6-exercise').onchange=ev=>load(ev.target.value);
+  $('#book6-dots').onclick=ev=>{const b=ev.target.closest('[data-book6-question]');if(b)load(b.dataset.book6Question);};
+  $('#book6-back').onclick=()=>load(state.current-1);$('#book6-next').onclick=()=>load(state.current+1);
+  $('#book6-checks').onchange=ev=>{const id=ev.target.dataset.book6Check;if(!id)return;const r=record();r.answers[id]=ev.target.value;invalidate();for(const el of $('#book6-checks').querySelectorAll('select'))el.removeAttribute('aria-invalid');for(const el of $('#book6-checks').querySelectorAll('.book6-check-feedback'))el.hidden=true;save();};
+  $('#book6-check').onclick=()=>{record().checked=true;results(true);save();};
+  $('#book6-solution').ontoggle=()=>{if(!$('#book6-solution').open||exercise().pending)return;record().seenSolution=true;$('#book6-review').hidden=false;save();};
+  $('#book6-reviewed').onchange=ev=>{record().reviewed=ev.target.checked;record().finished=false;progress();save();};
+  $('#book6-fill').addEventListener('click',fillClick);$('#book6-fill').addEventListener('pointerdown',dragStart);
+  document.addEventListener('pointermove',dragMove);document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',endDrag);window.addEventListener('blur',endDrag);
+  $('#book6-fill').addEventListener('lostpointercapture',()=>{if(drag&&!drag.ghost)endDrag();});
+  $('#book6-fill').addEventListener('keydown',ev=>{if(ev.key==='Escape'&&selected){selected=null;renderFill();}});
+  $('#book6-fill-check').onclick=fillCheck;
+  $('#book6-fill-clear').onclick=()=>{record().table={};selected=null;fillChanged();};
+  $('#book6-finish').onclick=()=>{const r=record();r.checked=true;if(state.current===1&&T&&!checks.tableValidate(placed()).every(x=>x.correct)){r.tableChecked=true;renderFill();status('no','✗ השלימו ותקנו את הטבלה לפני הסימון כהושלם.');save();return;}if(!results(true)){save();return;}if(!r.seenSolution||!r.reviewed){status('','פתחו את הפתרון, השוו לפתרון שלכם וסמנו את תיבת ההשוואה.');save();return;}r.finished=checks.complete(state.current,r);progress();save();status('ok','✓ השאלה הושלמה. אפשר להמשיך לשאלה הבאה.');};
+  $('#book6-reset').onclick=()=>{state.records[state.current]={};render();save();};
+  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#book6'))show();});
+ }
+ return {mount,show,hide,wantsOpen:()=>location.hash.startsWith('#book6')};
+})();
+
+Book6Practice.mount();
+(()=>{
+ const form=document.querySelector('#delta'),bank=form.querySelector('div'),fields=[...form.querySelectorAll('input')],msg=form.querySelector('p');
+ let picked=null,move=null;
+ function pick(b){picked=b;for(const t of bank.children){t.classList.toggle('selected',t===b);t.setAttribute('aria-pressed',String(t===b))}}
+ function clear(){msg.textContent='';fields.forEach(f=>f.removeAttribute('aria-invalid'))}
+ function place(f,b){clear();f.value=b.textContent;pick(null);f.focus()}
+ for(const value of ['−2','4','s','2','m','0','−4']){
+  const t=document.createElement('button');t.type='button';t.className='book6-chip';t.dir='ltr';t.textContent=value;bank.append(t);
+  t.onclick=()=>pick(t===picked?null:t);
+  t.onpointerdown=e=>{if(move||e.button!==0)return;t.setPointerCapture(e.pointerId);move={t,x:e.clientX,y:e.clientY,id:e.pointerId}};
+  t.onpointermove=e=>{if(!move||e.pointerId!==move.id)return;if(!move.g&&Math.hypot(e.clientX-move.x,e.clientY-move.y)>7){move.g=document.createElement('span');move.g.className='ghost';move.g.textContent=value;document.body.append(move.g)}
+   if(move.g){move.g.style.left=e.clientX+'px';move.g.style.top=e.clientY+'px'}};
+  t.onpointerup=e=>{if(move?.id!==e.pointerId)return;if(move.g){const f=document.elementFromPoint(e.clientX,e.clientY);if(fields.includes(f))place(f,t);t.addEventListener('click',block,{once:true,capture:true});setTimeout(()=>t.removeEventListener('click',block,true),0)}stop()};
+  t.onpointercancel=t.onlostpointercapture=stop;
+ }
+ function block(e){e.stopImmediatePropagation()}
+ function stop(){move?.g?.remove();move=null}
+ window.addEventListener('blur',stop);
+ fields.forEach(f=>{f.onclick=()=>{if(picked)place(f,picked)};f.onkeydown=e=>{if(picked&&e.key==='Enter'){e.preventDefault();place(f,picked)}}});
+ form.onreset=()=>{stop();pick(null);clear()};form.oninput=()=>{pick(null);clear()};
+ form.onsubmit=e=>{e.preventDefault();clear();msg.className='';
+ const hints=['מהו המקום בסוף התנועה?','בדקו את הסימן של המקום ההתחלתי.','חיסור מספר שלילי שקול לחיבור המספר הנגדי.','העתק נמדד ביחידת אורך.'];
+ for(const [i,f] of fields.entries()){const v=f.value.trim().replace('−','-');if(!v||(i===3?v!=='m':!/^[-+]?[0-9]+([.][0-9]+)?$/.test(v)||Number(v)!==[2,-2,2-(-2)][i])){f.setAttribute('aria-invalid','true');f.focus();msg.textContent=(v?'✗ לא נכון. ':'השלימו את השדה. ')+hints[i];return}}
+ msg.className='ok';msg.textContent='✓ נכון. ההעתק חיובי, ולכן הכלב נע שמאלה לפי הציר שבחרנו.'};
+})();
+const chapterButton=document.querySelector('[data-book-chapter]');
+chapterButton.onclick=()=>Book6Practice.show();
+if(Book6Practice.wantsOpen())Book6Practice.show();else selectTopic('length');
+
 </script>
 </body></html>
