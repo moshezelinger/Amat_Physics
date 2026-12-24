@@ -116,8 +116,125 @@ dialog.stage-intro{max-width:700px;padding:clamp(28px,6vw,64px);border:0}.stage-
 <main class="paper" id="book6" hidden aria-labelledby="book6-heading">
  <div class="task-heading"><div><div class="eyebrow">פיזיקה לכיתות ז׳ · תרגול מהספר</div><h2 id="book6-heading">פרק 6 · עושים סדר במושגים</h2></div></div>
 <p class="muted">תרגול מעובד לפי פרק 6, עושים סדר במושגים, שאלות 1 עד 9 בעמודים 78 עד 80.</p>
-<section id="book6-terms" aria-labelledby="terms6-title"><h3 id="terms6-title">מושגים בקצרה</h3><div class="book6-reference"><details><summary>גוף ייחוס</summary><p>גוף שביחס אליו מתארים מקום או תנועה.</p><details><summary>דוגמה</summary><p>דלת הכיתה.</p></details></details><details><summary>ציר מקום</summary><p>קו עם ראשית, כיוון חיובי וקנה מידה.</p><details><summary>דוגמה</summary><p>ציר שבו כל רווח מייצג מטר.</p></details></details><details><summary>ראשית הציר</summary><p>הנקודה שסימנו באפס.</p><details><summary>דוגמה</summary><p>סף הדלת הוא נקודת האפס.</p></details></details><details><summary>כיוון חיובי</summary><p>הכיוון שבו ערכי המקום גדלים.</p><details><summary>דוגמה</summary><p>אם החץ שמאלה, המספרים גדלים שמאלה.</p></details></details><details><summary>קנה מידה</summary><p>הערך שמייצג כל רווח קבוע בציר.</p><details><summary>דוגמה</summary><p>בין 0 ל־2 שני רווחים שווים. כל רווח מייצג מטר אחד.</p></details></details><details><summary>מיקום <bdi dir="ltr">X</bdi></summary><p>הערך של מקום הגוף על הציר.</p><details><summary>דוגמה</summary><p>אם ימינה חיובי, <bdi dir="ltr">X = −2 m</bdi> הוא שני מטרים שמאלה מהאפס.</p></details></details><details><summary>מסלול</summary><p>הקו שלאורכו הגוף נע.</p><details><summary>דוגמה</summary><p>מעלית עולה במסלול ישר.</p></details></details><details><summary>אורך הדרך <bdi dir="ltr">S</bdi></summary><p>האורך הכולל של המסלול שעבר הגוף.</p><details><summary>דוגמה</summary><p>2 מטרים קדימה ומטר חזרה הם 3 מטרים.</p></details></details><details><summary>העתק</summary><p>השינוי במיקום מההתחלה לסיום.</p><details><summary>דוגמה</summary><p>2 מטרים קדימה ומטר חזרה משאירים העתק של מטר קדימה.</p></details></details><details><summary>דלתא <bdi dir="ltr">Δ</bdi></summary><p>סימן לשינוי בגודל.</p><details><summary>דוגמה</summary><p><bdi dir="ltr">ΔX = X₂ − X₁</bdi></p></details></details><details><summary>העתק על ציר</summary><p>המיקום הסופי פחות המיקום ההתחלתי.</p><details><summary>דוגמה</summary><p><bdi dir="ltr">ΔX = 2 m − 5 m = −3 m</bdi></p></details></details></div></section>
-<section class="book6-opening"><h3>פתיחה בכיתה</h3><div id="motion6">
+<section id="walk6" aria-label="מסלול מודרך">
+<style>
+#walk6{margin:18px 0}
+#walk6 h3{margin:0}
+#walk6 p{margin:8px 0;line-height:1.45}
+#walk6 details{margin:6px 0;background:var(--card)}
+#walk6 details[open]{border-color:var(--navy)}
+#walk6 summary{cursor:pointer;font:500 1.08rem var(--fd)}
+#walk6 summary span{float:left;font-size:.9rem}
+#walk6 .pair{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center;margin-top:12px}
+#walk6 svg{width:100%;display:block;background:var(--raised);border-radius:8px}
+#walk6 text{fill:var(--ink);text-anchor:middle;font:16px var(--fm)}
+#walk6 .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+#walk6 input{flex:1;min-width:65px;accent-color:var(--navy);height:32px}
+#walk6 button{min-height:44px;padding:6px 12px;font-size:1rem}
+#walk6 [aria-pressed=true],#walk6 .yes{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok)}
+#walk6 [aria-pressed=true].no,#walk6 .no{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad)}
+#walk6 [role=status]:not(:empty){padding:9px;border-radius:6px}
+#walk6 bdi{font-family:var(--fm);display:inline-block}
+#walk6 .numbers{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media(max-width:760px){#walk6 .pair{grid-template-columns:1fr;gap:4px}#book6 #walk6 details{padding:10px}#walk6 .row button{flex:auto}}
+</style>
+<h3>מהדלת ובחזרה</h3>
+<p>פתחו שלב, חזו מה יקרה והפעילו את ההדגמה. גררו את המחוון כדי לעצור בכל נקודה.</p>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('walk6');
+ const math=s=>'<bdi dir="ltr">'+s+'</bdi>';
+ const steps=[
+ ['גוף ייחוס',[0,2],'נועה יוצאת מהדלת עם תיק על הגב. גוף ייחוס הוא הגוף שביחס אליו מתארים תנועה. השוו בין הדלת לתיק.',
+ 'ביחס למה נועה נשארת במנוחה?',['לדלת','לתיק'],1,'התיק נע יחד עם נועה. ביחס לדלת היא מתקדמת, וביחס לתיק היא נשארת באותו מקום.','עקבו אחרי הרווח בין נועה לתיק ובין נועה לדלת.'],
+ ['נקודת האפס וציר המקום',[2,4],'הדלת מסמנת את ראשית הציר. ימינה הוא הכיוון החיובי. כל רווח מייצג מטר אחד.',
+ 'נועה נמצאת שני מטרים מימין לדלת. מה יהיה המיקום שלה אחרי עוד שני מטרים ימינה?',['+2 m','+4 m','−4 m'],1,'סופרים ארבעה רווחים מהאפס ימינה. המיקום הוא '+math('X = +4 m')+'.','ספרו מהדלת. בכל תנועה ימינה ערך המקום גדל.'],
+ ['העתק חיובי',[0,4],'צפו שוב בכל ההליכה מהדלת. ההעתק הוא השינוי במיקום. מחסרים את המקום ההתחלתי מהמקום הסופי.',
+ 'מהו ההעתק מהדלת עד לסימון 4?',['+4 m','0 m','−4 m'],0,math('ΔX = 4 m − 0 m = +4 m')+'. המיקום גדל ולכן ההעתק חיובי.','בדקו אם ערך המקום בסוף גדול מערכו בהתחלה.'],
+ ['העתק שלילי',[4,1],'נועה מסתובבת וחוזרת שלושה מטרים לכיוון הדלת. הפעם מתחילים למדוד בסימון 4.',
+ 'היא עוצרת בסימון 1. מהו ההעתק בקטע החזרה בלבד?',['+1 m','+3 m','−3 m'],2,math('ΔX = 1 m − 4 m = −3 m')+'. המיקום עדיין חיובי, אבל הוא קטן בשלושה מטרים.','התחילו בסימון 4. האם החץ מצביע בכיוון שבו המספרים גדלים?'],
+ ['דרך לעומת העתק',[0,4,1],'חזרו לתחילת המסלול. עקבו אחרי שני קטעי הדרך ואחרי החץ שמחבר את ההתחלה למקום הנוכחי.',
+ 'מה אורך הדרך כשנועה עוצרת בסימון 1?',['1 m','7 m','4 m'],1,'מחברים את אורכי הקטעים. '+math('S = 4 m + 3 m = 7 m')+'. ההעתק הכולל הוא '+math('ΔX = 1 m − 0 m = +1 m')+'.','גם שלושת המטרים בחזרה נכללים בדרך.'],
+ ['מעבר לצד השני של הדלת',[1,-2],'נועה ממשיכה שמאלה, עוברת את הדלת ועוצרת בסימון מינוס שתיים.',
+ 'מה המרחק שלה מהדלת בסוף הקטע?',['−2 m','3 m','2 m'],2,'המיקום הוא '+math('X = −2 m')+'. המרחק מהדלת הוא '+math('2 m')+'. בקטע הזה ההעתק הוא '+math('−3 m')+'.','ספרו את הרווחים בין האפס למקום הסופי. מרחק אינו שלילי.'],
+ ['חזרה לנקודת ההתחלה',[0,4,-2,0],'צפו במסלול המלא. נועה חוזרת מסימון מינוס שתיים עד לדלת.',
+ 'מה מתאפס כשהיא חוזרת לדלת?',['רק הדרך','רק ההעתק','שניהם'],1,'ההתחלה והסיום בדלת, לכן ההעתק אפס. הדרך היא '+math('S = 4 m + 6 m + 2 m = 12 m')+'. אורך הדרך תמיד גדול מגודל ההעתק או שווה לו.','בדקו אילו שתי נקודות קובעות את ההעתק ומה קורה לדרך בכל סיבוב.']
+ ];
+ let stop=()=>{};
+ const panels=steps.map(([title,path,intro,q,answers,correct,why,hint],i)=>{
+ const d=document.createElement('details');
+ root.append(d);
+ const lengths=path.slice(1).map((x,j)=>Math.abs(x-path[j])),total=lengths.reduce((a,b)=>a+b);
+ const X=x=>164+x*48;
+ d.innerHTML='<summary>'+(i+1)+'. '+title+'<span></span></summary><p>'+intro+'</p>'+
+ '<div class="pair"><div><svg viewBox="0 0 420 244" dir="ltr" role="img"></svg><div class="numbers"></div>'+
+ '<div class="row"><button class="play">הפעילו</button><input type="range" dir="ltr" min="0" max="'+total*10+'" value="0" aria-label="התקדמות במסלול"><button class="end">לסיום</button></div></div>'+
+ '<div><p><strong>'+q+'</strong></p><div class="row options"></div><p role="status"></p><button hidden class="primary">'+(i===steps.length-1?'עברו לתרגילים':'השלב הבא, '+steps[i+1][0])+'</button></div></div>';
+ const el=s=>d.querySelector(s),svg=el('svg'),slider=el('input'),play=el('.play'),next=el('.primary');
+ const fmt=x=>String(+x.toFixed(1)).replace('-','−');
+ function draw(s){
+ let x=path[0],remaining=s,lines='',direction=1;
+ lengths.forEach((len,j)=>{
+ const part=Math.min(remaining,len),from=path[j],y=157+j*15;
+ if(part||s===0&&j===0)direction=Math.sign(path[j+1]-from);
+ x+=Math.sign(path[j+1]-from)*part;
+ if(part && i>=4)lines+='<path d="M'+X(from)+' '+y+' H'+X(x)+'" stroke="var(--force)" stroke-width="6" stroke-linecap="round"/>';
+ remaining-=part;
+ });
+ const dx=x-path[0],a=X(path[0]),b=X(x),sign=Math.sign(dx);
+ const arrow=i>=2&&Math.abs(dx)>.01?'<path d="M'+a+' 212 H'+b+' m'+(-sign*8)+' -6 L'+b+' 212 l'+(-sign*8)+' 6" fill="none" stroke="var(--navy)" stroke-width="3"/>':'';
+ const stride=Math.sin(s*Math.PI*2)*8;
+ svg.innerHTML=`<rect x="140" y="16" width="48" height="91" rx="2" fill="var(--wood)" stroke="var(--wood-line)"/><circle cx="178" cy="69" r="3" fill="var(--wood-line)"/>
+ <path d="M14 108 H407 l-10 -6 m10 6 l-10 6" stroke="var(--ink)" fill="none" stroke-width="2"/>
+ <text x="370" y="22">X (m)</text>
+ ${Array.from({length:8},(_,k)=>`<path d="M${X(k-3)} 105v9" stroke="var(--ink)"/><text x="${X(k-3)}" y="135">${fmt(k-3)}</text>`).join('')}
+ <g transform="translate(${b} 106) scale(${direction} 1)">
+ <path d="M0 -24 L${-5-stride} -2 M0 -24 L${5+stride} -2" stroke="var(--navy)" stroke-width="6" stroke-linecap="round"/>
+ <rect x="-9" y="-47" width="18" height="26" rx="6" fill="var(--shirt)"/><rect x="-16" y="-44" width="10" height="20" rx="3" fill="var(--net)"/>
+ <circle cy="-56" r="10" fill="var(--skin)" stroke="var(--wood-line)"/><path d="M-10 -55 Q-13 -72 7 -65 L10 -60 H-4 L-8 -52Z" fill="var(--wood-line)"/><circle cx="5" cy="-56" r="1.5" fill="var(--wood-line)"/></g>
+ ${lines}${arrow}
+ ${i<2?'<text x="210" y="185" direction="rtl">כל רווח בין סימונים מייצג מטר אחד</text>':'<circle cx="'+a+'" cy="212" r="4" fill="var(--navy)"/><text x="210" y="237" direction="rtl">העתק מתחילת ההדגמה</text>'}`;
+ el('.numbers').innerHTML=(i===0?'מרחק מהדלת '+math(fmt(Math.abs(x))+' m'):'מיקום '+math(fmt(x)+' m'))+
+ (i>=4?'<span style="color:var(--force)">דרך '+math(fmt(s)+' m')+'</span>':'')+
+ (i>=2?'<span style="color:var(--navy)">העתק '+math((dx>0.01?'+':'')+fmt(dx)+' m')+'</span>':'');
+ svg.setAttribute('aria-label',el('.numbers').innerText);
+ slider.value=Math.round(s*10);
+ }
+ let frame;
+ function pause(){cancelAnimationFrame(frame);play.textContent=+slider.value===total*10?'שוב':'הפעילו';frame=0}
+ play.onclick=()=>{
+ if(frame)return pause();
+ stop();stop=pause;
+ const start=performance.now(),initial=+slider.value/10%total;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(total);pause();return}
+ function tick(t){const s=Math.min(total,initial+Math.max(0,t-start)/750);draw(Math.round(s*10)/10);if(s<total)frame=requestAnimationFrame(tick);else pause()}
+ play.textContent='עצרו';frame=requestAnimationFrame(tick);
+ };
+ slider.oninput=()=>{pause();draw(+slider.value/10)};
+ el('.end').onclick=()=>{draw(total);pause()};
+ answers.forEach((answer,k)=>{
+ const button=document.createElement('button');
+ button.innerHTML=answer.endsWith(' m')?math(answer):answer;
+ button.onclick=()=>{
+ const ok=k===correct,msg=el('[role=status]');
+ for(const option of el('.options').children)option.setAttribute('aria-pressed',String(option===button));
+ for(const option of el('.options').children)option.className='';button.className=ok?'':'no';
+ msg.className=ok?'yes':'no';msg.innerHTML=ok?'✓ נכון. '+why:'✗ לא נכון. '+hint+' נסו שוב.';
+ next.hidden=!ok;el('summary span').textContent=ok?'✓ נכון':'';
+ if(ok){draw(total);pause()}
+ };
+ el('.options').append(button);
+ });
+ d.ontoggle=()=>{if(!d.open)pause();else for(const other of panels)if(other!==d)other.open=false};
+ next.onclick=()=>{if(!panels[i+1])return document.getElementById('book6-start').click();
+ d.open=false;const target=panels[i+1];target.open=true;target.querySelector('summary').focus({preventScroll:true});target.scrollIntoView()};
+ draw(0);return d;
+ });
+})();
+</script>
+<details><summary>מילון מושגים ודוגמאות</summary><section id="book6-terms" aria-labelledby="terms6-title"><h3 id="terms6-title">מושגים בקצרה</h3><div class="book6-reference"><details><summary>גוף ייחוס</summary><p>גוף שביחס אליו מתארים מקום או תנועה.</p><details><summary>דוגמה</summary><p>דלת הכיתה.</p></details></details><details><summary>ציר מקום</summary><p>קו עם ראשית, כיוון חיובי וקנה מידה.</p><details><summary>דוגמה</summary><p>ציר שבו כל רווח מייצג מטר.</p></details></details><details><summary>ראשית הציר</summary><p>הנקודה שסימנו באפס.</p><details><summary>דוגמה</summary><p>סף הדלת הוא נקודת האפס.</p></details></details><details><summary>כיוון חיובי</summary><p>הכיוון שבו ערכי המקום גדלים.</p><details><summary>דוגמה</summary><p>אם החץ שמאלה, המספרים גדלים שמאלה.</p></details></details><details><summary>קנה מידה</summary><p>הערך שמייצג כל רווח קבוע בציר.</p><details><summary>דוגמה</summary><p>בין 0 ל־2 שני רווחים שווים. כל רווח מייצג מטר אחד.</p></details></details><details><summary>מיקום <bdi dir="ltr">X</bdi></summary><p>הערך של מקום הגוף על הציר.</p><details><summary>דוגמה</summary><p>אם ימינה חיובי, <bdi dir="ltr">X = −2 m</bdi> הוא שני מטרים שמאלה מהאפס.</p></details></details><details><summary>מסלול</summary><p>הקו שלאורכו הגוף נע.</p><details><summary>דוגמה</summary><p>מעלית עולה במסלול ישר.</p></details></details><details><summary>אורך הדרך <bdi dir="ltr">S</bdi></summary><p>האורך הכולל של המסלול שעבר הגוף.</p><details><summary>דוגמה</summary><p>2 מטרים קדימה ומטר חזרה הם 3 מטרים.</p></details></details><details><summary>העתק</summary><p>השינוי במיקום מההתחלה לסיום.</p><details><summary>דוגמה</summary><p>2 מטרים קדימה ומטר חזרה משאירים העתק של מטר קדימה.</p></details></details><details><summary>דלתא <bdi dir="ltr">Δ</bdi></summary><p>סימן לשינוי בגודל.</p><details><summary>דוגמה</summary><p><bdi dir="ltr">ΔX = X₂ − X₁</bdi></p></details></details><details><summary>העתק על ציר</summary><p>המיקום הסופי פחות המיקום ההתחלתי.</p><details><summary>דוגמה</summary><p><bdi dir="ltr">ΔX = 2 m − 5 m = −3 m</bdi></p></details></details></div></section>
+</details><section class="book6-opening"><details><summary>עוד הדגמות, מקראטה ועד הקפה מלאה</summary><div id="motion6">
 <style>
 #motion6{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin-block:16px}
 #motion6 .choices6{display:flex;gap:7px;flex-wrap:wrap}
@@ -186,10 +303,10 @@ dialog.stage-intro{max-width:700px;padding:clamp(28px,6vw,64px);border:0}.stage-
  select(0,false);
 })();
 </script>
-<button class="primary" id="book6-start">מעבר לתרגול השאלות</button>
-<div class="book6-video-grid"><figure class="book6-video"><figcaption>קאטה בקראטה</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/9s1sK3q9_vY" title="קאטה בקראטה"></iframe><p>עקבו אחרי כף רגל אחת ואחר כף יד אחת בקאטה.</p><p><strong>שאלות לצפייה</strong></p><ul><li>איזה מסלול מתווה כל אחת?</li><li>היכן כף הרגל חוזרת למקומה? האם גם היד חוזרת למקומה?</li></ul><a href="https://www.youtube.com/watch?v=9s1sK3q9_vY" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>קליעות עם כדור ענק</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/5_d-ON4ktkc" title="קליעות עם כדור ענק"></iframe><p>עקבו אחרי מרכז הכדור מרגע השחרור. אחר כך צפו בידיים וברגליים של הזורק.</p><p><strong>שאלות לצפייה</strong></p><ul><li>האם הכדור נע בקו ישר או בקשת?</li><li>מתי היד מפסיקה לגעת בכדור? האם הרגליים נשארות באותו מקום?</li></ul><a href="https://www.youtube.com/watch?v=5_d-ON4ktkc" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>יוסיין בולט ברחובות מנצ׳סטר</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/h0d69bXakUo" title="יוסיין בולט ברחובות מנצ׳סטר"></iframe><p>עקבו אחרי כף רגל אחת ואחרי כף יד אחת בזמן הריצה של בולט.</p><p><strong>שאלות לצפייה</strong></p><ul><li>איזה מסלול מתווה כל אחת ביחס לקרקע?</li><li>מתי הרגל נוגעת בקרקע? איך היד נעה ביחס לגוף?</li></ul><a href="https://www.youtube.com/watch?v=h0d69bXakUo" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>גמר 400 מטר בריו</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/1flAN5Cwu0Q" title="גמר 400 מטר בריו"></iframe><p>בחרו רץ אחד. עקבו אחרי מיקומו לאורך המסלול.</p><p><strong>שאלות לצפייה</strong></p><ul><li>האם הוא מסיים בנקודת הזינוק?</li><li>מתי המסלול מתעקל? איך הרגליים והידיים נעות ביחס לגוף בזמן הפנייה?</li></ul><a href="https://www.youtube.com/watch?v=1flAN5Cwu0Q" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure></div>
-<details><summary>אתגר צפייה קצר, הריצה של בולט</summary>הזמנים מצטברים מרגע הזינוק. השתמשו בנתוני הספר, שבהם זמן הסיום גבוה במאית השנייה מהזמן בתיאור הסרטון. חשבו כמה זמן נמשך כל קטע.<div class="book6-table-wrap data"><table><tr><th>דרך במטרים</th><th>זמן בשניות</th></tr><tr><td><bdi class="math" dir="ltr">50</bdi></td><td><bdi class="math" dir="ltr">5.64</bdi></td></tr><tr><td><bdi class="math" dir="ltr">100</bdi></td><td><bdi class="math" dir="ltr">9.90</bdi></td></tr><tr><td><bdi class="math" dir="ltr">150</bdi></td><td><bdi class="math" dir="ltr">14.36</bdi></td></tr></table></div><details><summary>בדקו את החישוב</summary>הקטע הראשון נמשך 5.64 שניות. בשני <bdi dir="ltr">9.90 s − 5.64 s = 4.26 s</bdi> ובשלישי <bdi dir="ltr">14.36 s − 9.90 s = 4.46 s</bdi>. הקטע השני נמשך הכי מעט זמן.</details></details></section>
-<div class="book6-reference"><details><summary>הנחיות למורה</summary>הדגימו שני צעדים קדימה ואחד אחורה. שאלו מהי הדרך ומהו ההעתק.<p>בחרו סרטון אחד. הציגו את שאלת הצפייה לפני ההקרנה.</p><p>פתרו יחד את שאלה 1. השאירו את שאר השאלות לעבודה עצמית.</p><p>בסיום, בשאלה 9, בקשו להסביר את סימן ההעתק.</p></details>
+</details><button class="primary" id="book6-start">מעבר לתרגול השאלות</button>
+<details><summary>סרטוני תנועה ושאלות צפייה</summary><div class="book6-video-grid"><figure class="book6-video"><figcaption>קאטה בקראטה</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/9s1sK3q9_vY" title="קאטה בקראטה"></iframe><p>עקבו אחרי כף רגל אחת ואחר כף יד אחת בקאטה.</p><p><strong>שאלות לצפייה</strong></p><ul><li>איזה מסלול מתווה כל אחת?</li><li>היכן כף הרגל חוזרת למקומה? האם גם היד חוזרת למקומה?</li></ul><a href="https://www.youtube.com/watch?v=9s1sK3q9_vY" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>קליעות עם כדור ענק</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/5_d-ON4ktkc" title="קליעות עם כדור ענק"></iframe><p>עקבו אחרי מרכז הכדור מרגע השחרור. אחר כך צפו בידיים וברגליים של הזורק.</p><p><strong>שאלות לצפייה</strong></p><ul><li>האם הכדור נע בקו ישר או בקשת?</li><li>מתי היד מפסיקה לגעת בכדור? האם הרגליים נשארות באותו מקום?</li></ul><a href="https://www.youtube.com/watch?v=5_d-ON4ktkc" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>יוסיין בולט ברחובות מנצ׳סטר</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/h0d69bXakUo" title="יוסיין בולט ברחובות מנצ׳סטר"></iframe><p>עקבו אחרי כף רגל אחת ואחרי כף יד אחת בזמן הריצה של בולט.</p><p><strong>שאלות לצפייה</strong></p><ul><li>איזה מסלול מתווה כל אחת ביחס לקרקע?</li><li>מתי הרגל נוגעת בקרקע? איך היד נעה ביחס לגוף?</li></ul><a href="https://www.youtube.com/watch?v=h0d69bXakUo" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure><figure class="book6-video"><figcaption>גמר 400 מטר בריו</figcaption><iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/1flAN5Cwu0Q" title="גמר 400 מטר בריו"></iframe><p>בחרו רץ אחד. עקבו אחרי מיקומו לאורך המסלול.</p><p><strong>שאלות לצפייה</strong></p><ul><li>האם הוא מסיים בנקודת הזינוק?</li><li>מתי המסלול מתעקל? איך הרגליים והידיים נעות ביחס לגוף בזמן הפנייה?</li></ul><a href="https://www.youtube.com/watch?v=1flAN5Cwu0Q" target="_blank" rel="noopener">צפייה ב־YouTube ↗</a></figure></div>
+<details><summary>אתגר צפייה קצר, הריצה של בולט</summary>הזמנים מצטברים מרגע הזינוק. השתמשו בנתוני הספר, שבהם זמן הסיום גבוה במאית השנייה מהזמן בתיאור הסרטון. חשבו כמה זמן נמשך כל קטע.<div class="book6-table-wrap data"><table><tr><th>דרך במטרים</th><th>זמן בשניות</th></tr><tr><td><bdi class="math" dir="ltr">50</bdi></td><td><bdi class="math" dir="ltr">5.64</bdi></td></tr><tr><td><bdi class="math" dir="ltr">100</bdi></td><td><bdi class="math" dir="ltr">9.90</bdi></td></tr><tr><td><bdi class="math" dir="ltr">150</bdi></td><td><bdi class="math" dir="ltr">14.36</bdi></td></tr></table></div><details><summary>בדקו את החישוב</summary>הקטע הראשון נמשך 5.64 שניות. בשני <bdi dir="ltr">9.90 s − 5.64 s = 4.26 s</bdi> ובשלישי <bdi dir="ltr">14.36 s − 9.90 s = 4.46 s</bdi>. הקטע השני נמשך הכי מעט זמן.</details></details></details></section>
+<div class="book6-reference"><details><summary>הנחיות למורה</summary>בקשו תחזית לפני ההפעלה. בשלב 4 עצרו בסימון 1 ושאלו איך ייתכן שהמיקום חיובי וההעתק שלילי. בשלב 5 השוו את אותו סיום למדידה מהדלת.<p>בחרו סרטון אחד. הציגו את שאלת הצפייה לפני ההקרנה.</p><p>פתרו יחד את שאלה 1. השאירו את שאר השאלות לעבודה עצמית.</p><p>בסיום, בשאלה 9, בקשו להסביר את סימן ההעתק.</p></details>
 <details><summary>עיקרי הפרק</summary><div id="book6-summary-body"></div></details>
 <details><summary>דוגמה פתורה, הקואלה על הגזע</summary><div id="book6-example-body"></div></details>
 <details><summary>תרגול מקדים, כשהכיוון החיובי שמאלה</summary>כלב נע בקו ישר מהמקום <bdi dir="ltr">−2 m</bdi> עד <bdi dir="ltr">+2 m</bdi> בלי לשנות כיוון. לאיזה צד נע ומה ההעתק שלו? גררו או הקלידו מספרים ויחידה. בדקו את התוצאה.
