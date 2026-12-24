@@ -149,7 +149,7 @@ dialog.stage-intro{max-width:700px;padding:clamp(28px,6vw,64px);border:0}.stage-
 #walk6 .wtools button{font-size:15px}
 #walk6 .wc{margin-inline-start:auto}
 #walk6 .wsmall{font-size:15px;color:var(--muted)}
-@media(max-width:820px){#walk6 .wgrid{grid-template-columns:minmax(0,1fr);gap:4px}#walk6 svg{max-height:210px}#walk6 .wr{gap:5px;margin-block:6px}#walk6 button{padding:5px 8px}#walk6 .wbank{padding:5px}#walk6 .wrow{font-size:15px}#walk6 .weq{gap:4px}#walk6 .weq bdi:last-child{flex-basis:100%;justify-content:center}#walk6 input.wd{width:2.25em}}
+@media(max-width:820px){#walk6 .wgrid{grid-template-columns:minmax(0,1fr);gap:4px}#walk6 svg{max-height:210px}#walk6 .wr{gap:5px;margin-block:6px}#walk6 button{padding:5px 8px}#walk6 .wbank{padding:5px}#walk6 .wrow{font-size:15px}#walk6 .weq{gap:4px}#walk6 .weq>bdi:last-child{flex-basis:100%;justify-content:center}#walk6 input.wd{width:2.25em}}
 #walk6 .unit-symbol{font-size:1em;line-height:inherit;white-space:nowrap;font-style:normal}
 #walk6 .unit-lower{font-size:1em;line-height:inherit;vertical-align:baseline}
 #walk6 .unit-symbol sup{font-size:.65em;line-height:0;vertical-align:super}
@@ -304,22 +304,30 @@ function equation(){
  const a=sum?Math.abs(turn-start):end,b=sum?Math.abs(end-turn):step().op==='return'?turn:start;
  return [a,sum?'+':'−',b,sum?a+b:a-b,'m'];
 }
+function symbolic(){return step().op&&!state().formula}
+function symbol(v){
+ return String(v||'').trim().replace(/_/g,'').replace(/1/g,'₁').replace(/2/g,'₂').replace(/x/g,'X').replace(/^-/,'−')
+}
+function formulaCheck(v){
+ const sum=step().op==='sum',a=v.map(symbol);
+ const wanted=sum?['S','S₁','+','S₂']:['ΔX','X₂','−','X₁'];
+ if(sum&&a[1]==='S₂') [wanted[1],wanted[3]]=['S₂','S₁'];
+ const hints=['איזה גודל מבקשים למצוא, דרך או העתק?',sum?'בחרו אורך של קטע אחד.':'התחילו במקום הסופי של הקטע.',sum?'איך מצרפים שני אורכי דרך?':'איזו פעולה מייצגת שינוי?',sum?'צרפו את הקטע השני פעם אחת.':'איזה סמל מייצג את מקום ההתחלה?'];
+ for(let k=0;k<4;k++)if(a[k]!==wanted[k])return [k,a[k]?hints[k]:'השלימו את הסמל החסר.'];
+ return null
+}
 function error(v){
  const st=step();
  if(st.op){
- const expected=equation();
- if(st.op==='sum'&&num(v[0])===expected[2]) [expected[0],expected[2]]=[expected[2],expected[0]];
- const hints=[st.op==='sum'?'הציבו אורך של אחד הקטעים.':'הציבו תחילה את המקום בסוף הקטע.',
- st.op==='sum'?'מה קורה לאורך הדרך כשחוזרים?':'העתק הוא שינוי. איזו פעולה משווה מקום סופי למקום התחלתי?',
- st.op==='sum'?'הוסיפו את אורך הקטע האחר.':st.op==='return'?'המדידה מתחילה בנקודת הפנייה.':'הפעם התחילו בדלת.',
- 'בדקו את החישוב ואת הסימן של התוצאה.','בדקו באיזו יחידת אורך מסומן הציר. שמרו על אות קטנה.'];
- for(let k=0;k<5;k++){
+ if(symbolic())return formulaCheck(v);
+ const [a,,b,result]=equation(),reverse=state().formula[1]==='S₂';
+ const expected=[reverse?b:a,'m',reverse?a:b,'m',result,'m'];
+ for(let k=0;k<6;k++){
  const raw=String(v[k]??'').trim();
- if(!raw)return [k,k===4?'הוסיפו יחידת אורך לתוצאה.':'השלימו את השדה המסומן.'];
- if(typeof expected[k]==='number'){
+ if(!raw)return [k,k%2?'הוסיפו את יחידת האורך לצד המספר.':'השלימו את המספר המסומן.'];
+ if(k%2){if(raw!=='m')return [k,'בדקו את יחידת ציר המקום. השתמשו באותה יחידה בכל האיברים.'];continue}
  if(!/^[+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw))return [k,'כתבו מספר בלבד. ליחידה יש שדה נפרד.'];
- if(num(raw)!==expected[k])return [k,hints[k]];
- }else if((raw==='-'?'−':raw)!==expected[k])return [k,hints[k]];
+ if(num(raw)!==expected[k])return [k,k===4?'בדקו את החישוב ואת סימן התוצאה.':st.op==='sum'?'בדקו את אורך הקטע שמספרו מופיע בנוסחה.':k===0?'הציבו את המקום הסופי.':st.op==='return'?'התחילו בנקודת הפנייה.':'הפעם התחילו בדלת.'];
  }
  }else for(let k=0;k<st.rows.length;k++){
  const [label,want,hint]=st.rows[k];
@@ -379,8 +387,8 @@ function pick(token){
 }
 function showMessage(text='',bad=false){msg.textContent=text;msg.className=bad?'wbad':''}
 function refresh(){
- main.textContent=solved()?(n===steps.length-1?'עברו לשאלות הספר':'לשלב הבא'):step().point?'בדקו והפעילו':step().op?'בדקו משוואה':'בדקו את הבנייה';
- el('.wback').hidden=n===0;el('.wundo').hidden=!state().history.length;
+ main.textContent=solved()?(n===steps.length-1?'עברו לשאלות הספר':'לשלב הבא'):step().point?'בדקו והפעילו':step().op?(symbolic()?'בדקו נוסחה':'בדקו הצבה ותוצאה'):'בדקו את הבנייה';
+ el('.wback').textContent=state().formula?'חזרה לנוסחה':'לשלב הקודם';el('.wback').hidden=n===0;el('.wundo').hidden=!state().history.length;
  el('.wcount').textContent='שלב '+(n+1)+' מתוך '+steps.length;
  el('.wbar i').style.width=100*states.filter(s=>s.ok).length/steps.length+'%';
 }
@@ -409,12 +417,11 @@ function fill(){
 }
 function place(f,v){
  const k=+f.dataset.wslot;
- if(step().op && k===3 && v==='−'){edit(3,'−');pick(null);f.focus();return}
- if(step().op && k===3 && state().v[3]==='−' && /^\d+$/.test(v))v='−'+v;
- if(step().op){
- const type=/^[+−]$/.test(v)?1:/^[a-z]+$/.test(v)?4:0;
- if(type!==(k===1?1:k===4?4:0)){
- showMessage(k===1?'כאן מניחים סימן פעולה.':k===4?'כאן מניחים יחידת אורך.':'כאן מציבים מספר. לתוצאה שלילית הקלידו גם את הסימן.',true);pick(null);return
+ if(step().op&&!symbolic()){
+ if(k===4&&v==='−'){edit(k,v);pick(null);f.focus();return}
+ if(k===4&&state().v[k]==='−'&&/^\d+$/.test(v))v='−'+v;
+ if(k%2?!/^[a-z]+$/.test(v):!/^−?\d+$/.test(v)){
+ showMessage(k%2?'כאן מניחים יחידת אורך.':'כאן מציבים מספר.',true);pick(null);return
  }
  }
  edit(k,v);pick(null);f.focus({preventScroll:true})
@@ -424,7 +431,12 @@ function render(focus=false){
  const st=step();el('h3').textContent=st.title;el('.wstory').textContent=st.story;el('.wtask').textContent=st.task;
  el('.wsmall').textContent=st.point?'אפשר גם לבחור מספר ולהניח במשבצת.':st.op?'גררו או הקלידו. כתבו את התוצאה ואת היחידה בנפרד.':'גררו כרטיס למשבצת או לחצו על שניהם לפי הסדר.';
  bank.replaceChildren();slots.replaceChildren();
- const tokens=st.bank||['0','1','3','4','+','−','m','cm'];
+ if(st.op){
+ el('.wtask').textContent=symbolic()?'א. בנו נוסחה בסמלים':'ב. הציבו וחשבו עם יחידות';
+ el('.wsmall').textContent=symbolic()?'גררו או הקלידו סמלים. נקבע את המספרים בהמשך.':'הציבו לפי סדר הסמלים. הוסיפו יחידה לכל מספר.';
+ el('.wstory').textContent=st.story.split('. הציבו')[0].split('. בחרו')[0].replace(/\.$/,'')+'.';
+ }
+ const tokens=st.bank||(symbolic()?['X₁','S','−','S₂','ΔX','+','X₂','S₁']:['0','1','3','4','7','−','m','cm']);
  if(st.point||st.op)bank.dir='ltr';else bank.dir='rtl';
  for(const v of tokens){
  const b=document.createElement('button');b.className='wt';b.dir='auto';
@@ -435,8 +447,15 @@ function render(focus=false){
  pick(null);
  if(st.op){
  const field=(k,label)=>'<input class="wd" data-wslot="'+k+'" aria-label="'+label+'" autocomplete="off" spellcheck="false" maxlength="9" placeholder="?" dir="ltr">';
- const term=k=>'<bdi>'+field(k,k===0?'מספר ראשון':'מספר שני')+' m</bdi>';
- slots.innerHTML='<div class="weq"><bdi>'+(st.op==='sum'?'S':'ΔX')+' =</bdi>'+term(0)+field(1,'פעולת חשבון')+term(2)+'<bdi>= '+field(3,'תוצאה מספרית')+field(4,'יחידת התוצאה')+'</bdi></div>';
+ const legend=st.op==='sum'?'S מסמן דרך כוללת. S₁ הוא אורך ההלוך ו־S₂ הוא אורך החזרה.':'ΔX מסמן העתק. X₁ הוא המקום ההתחלתי ו־X₂ הוא המקום הסופי בקטע הנבחר.';
+ if(symbolic()){
+ slots.innerHTML='<div class="weq">'+field(0,'הגודל המבוקש')+' = '+field(1,'סמל ראשון')+field(2,'פעולת חשבון')+field(3,'סמל שני')+'</div>';
+ }else{
+ const [lhs,a,op,b]=state().formula;
+ const term=(k,name)=>'<bdi>'+field(k,'ערך '+name)+field(k+1,'יחידה של '+name)+'</bdi>';
+ slots.innerHTML='<div class="weq" dir="ltr">'+lhs+' = '+a+' '+op+' '+b+'</div><div class="weq"><bdi>'+lhs+' =</bdi>'+term(0,a)+' '+op+' '+term(2,b)+'<bdi>= '+term(4,'התוצאה')+'</bdi></div>';
+ }
+ const note=document.createElement('p');note.className='wsmall';note.textContent=legend;slots.append(note);
  }else st.rows.forEach(([label],k)=>{
  const row=document.createElement('div');row.className='wrow';
  const caption=document.createElement('span');caption.textContent=label;
@@ -459,9 +478,12 @@ main.onclick=()=>{
  pick(null);
  const err=error(state().v);
  if(err){const f=fields()[err[0]];f.classList.add('badfield');showMessage((state().v[err[0]]?'✗ לא נכון. ':'')+err[1],true);f.focus({preventScroll:true});return}
+ if(symbolic()){
+ const s=state();s.formula=s.v.map(symbol);s.symbolHistory=s.history;s.history=[];s.v=s.saved?.key===s.formula.join("")?s.saved.values:[];render();showMessage('✓ נכון. הנוסחה נשארת מולכם בזמן ההצבה.');return
+ }
  state().ok=true;showMessage('✓ נכון. '+step().why);refresh();scene(!!step().point||i>=7)
 };
-el('.wback').onclick=()=>{if(n){cancel();n--;render(true)}};
+el('.wback').onclick=()=>{const s=state();if(s.formula){s.saved={key:s.formula.join(""),values:s.v};s.v=s.formula;s.formula=null;s.history=s.symbolHistory;s.ok=false;render();return}if(n){cancel();n--;render(true)}};
 el('.wundo').onclick=()=>{const s=state();if(s.history.length){s.v=s.history.pop();s.ok=false;invalidate();render()}};
 el('.wreset').onclick=()=>{states[n]={v:[],history:[],ok:false};invalidate();render()};
 let ignoreUntil=0;
